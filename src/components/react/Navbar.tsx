@@ -1,0 +1,102 @@
+import { Link } from "@tanstack/react-router";
+import type { FC } from "react";
+import ToggleTheme from "./ToggleTheme";
+import { RiExternalLinkLine } from "@remixicon/react";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "../ui/navigation-menu"
+
+const navLinks = [
+  {
+    label: "ดูดวง",
+    subpage: [
+      { to: "/tarot", label: "ไพ่ยิปซี" },
+      { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" }
+    ]
+  },
+  {
+    label: "บล็อก",
+    external: true,
+    to: "https://phatsanphon.com/blog"
+  },
+];
+
+const Navbar: FC = () => {
+  return (
+    <nav className="h-16 md:h-20 sticky top-0 bg-background/80 backdrop-blur-md z-50 border-b border-border/40">
+      <div className="flex justify-between items-center container max-w-6xl mx-auto h-full px-4">
+        <div className="flex items-center gap-3 md:gap-4">
+          <a
+            href="https://phatsanphon.com"
+            className="relative select-none text-xl md:text-2xl font-bold tracking-tight group overflow-hidden flex flex-col h-[1.4em]"
+          >
+            <span className="transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-teal-400">
+              Phatsanphon.
+            </span>
+            <span className="absolute top-full transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-teal-400">
+              ภัทร์สรรพ์พร.
+            </span>
+          </a>
+
+          <span className="text-xl md:text-2xl font-light text-muted-foreground/30 select-none">/</span>
+
+          <Link
+            to="/"
+            className="text-xl md:text-2xl markdown-font font-medium tracking-tight"
+          >
+            โหรา
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* Desktop Navigation */}
+          <NavigationMenu>
+            <NavigationMenuList className="gap-1">
+              {navLinks.map((link, index) => link.external ? (
+                <NavigationMenuItem tabIndex={index} key={index}>
+                  <NavigationMenuLink asChild>
+                    <a href={link.to} target="_blank">
+                      {link.label} <RiExternalLinkLine />
+                    </a>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              ) : (
+                <NavigationMenuItem tabIndex={index} key={index}>
+                  <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
+                  {link.subpage && (
+                    <NavigationMenuContent>
+                      <ul className="grid w-[240px] gap-1">
+                        {link.subpage.map((subpage) => (
+                          <li key={subpage.to}>
+                            <NavigationMenuLink asChild>
+                              <Link
+                                to={subpage.to}
+                                className="block w-full"
+                              >
+                                {subpage.label}
+                              </Link>
+                            </NavigationMenuLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </NavigationMenuContent>
+                  )}
+                </NavigationMenuItem>
+              ))}
+
+            </NavigationMenuList>
+          </NavigationMenu>
+
+          <ToggleTheme />
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
