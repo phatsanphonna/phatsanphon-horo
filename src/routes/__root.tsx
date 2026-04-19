@@ -1,4 +1,4 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
+import { HeadContent, Link, Scripts, createRootRoute } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 
@@ -6,6 +6,7 @@ import appCss from "../styles.css?url"
 import Navbar from "@/components/react/Navbar"
 import { ThemeProvider } from "next-themes"
 import Footer from "@/components/react/Footer"
+import { buttonVariants } from "../components/ui/button"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -28,8 +29,30 @@ export const Route = createRootRoute({
       },
     ],
   }),
+  notFoundComponent: NotFound,
   shellComponent: RootDocument,
 })
+
+function NotFound() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center py-20">
+      <p className="text-8xl font-extrabold tracking-tight text-primary">
+        404
+      </p>
+      <div className="flex flex-col gap-2">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
+          ไม่พบหน้านี้
+        </h1>
+        <p className="text-muted-foreground max-w-sm mx-auto">
+          หน้านี้อาจจะถูกย้ายหรือลบไปแล้ว
+        </p>
+      </div>
+      <Link to="/" className={buttonVariants({ variant: "default" })}>
+        กลับหน้าหลัก
+      </Link>
+    </div>
+  );
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (

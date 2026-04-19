@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 import ToggleTheme from "./ToggleTheme";
-import { RiExternalLinkLine } from "@remixicon/react";
+import { RiExternalLinkLine, RiSparklingFill } from "@remixicon/react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -16,7 +16,8 @@ const navLinks = [
     label: "ดูดวง",
     subpage: [
       { to: "/tarot", label: "ไพ่ยิปซี" },
-      { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" }
+      { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" },
+      { to: "/horary", label: "จับยาม" }
     ]
   },
   {
@@ -33,7 +34,7 @@ const Navbar: FC = () => {
         <div className="flex items-center gap-3 md:gap-4">
           <a
             href="https://phatsanphon.com"
-            className="relative select-none text-xl md:text-2xl font-bold tracking-tight group overflow-hidden flex flex-col h-[1.4em]"
+            className="hidden relative select-none text-xl md:text-2xl font-bold tracking-tight group overflow-hidden md:flex flex-col h-[1.4em]"
           >
             <span className="transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-teal-400">
               Phatsanphon.
@@ -43,13 +44,13 @@ const Navbar: FC = () => {
             </span>
           </a>
 
-          <span className="text-xl md:text-2xl font-light text-muted-foreground/30 select-none">/</span>
+          <span className="hidden md:block text-xl md:text-2xl font-light text-muted-foreground/30 select-none">/</span>
 
           <Link
             to="/"
-            className="text-xl md:text-2xl markdown-font font-medium tracking-tight"
+            className="text-xl md:text-2xl markdown-font font-medium tracking-tight inline-flex items-center select-none hover:text-primary dark:hover:text-teal-300 transition-colors"
           >
-            โหรา
+            โหรา <RiSparklingFill className="ml-1" />
           </Link>
         </div>
 
