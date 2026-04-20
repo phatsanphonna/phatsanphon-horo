@@ -16,3 +16,4 @@ export const ensureSession = createServerFn({ method: "GET" }).handler(async () 
     }
     return session;
 });
+

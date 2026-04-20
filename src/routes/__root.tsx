@@ -7,6 +7,7 @@ import Navbar from "@/components/react/Navbar"
 import { ThemeProvider } from "next-themes"
 import Footer from "@/components/react/Footer"
 import { buttonVariants } from "../components/ui/button"
+import { Toaster } from "@/components/ui/sonner"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -56,7 +57,7 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script
@@ -103,6 +104,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             },
           ]}
         />
+        <Toaster richColors position="top-center" />
         <Scripts />
       </body>
     </html>
