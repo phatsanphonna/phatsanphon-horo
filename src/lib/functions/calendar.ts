@@ -2,9 +2,10 @@ import { createServerFn } from "@tanstack/react-start"
 import z from "zod"
 import { queryThaiCalendarBySolarTime } from "../db/query/calendar"
 import SunCalc from "suncalc"
+import { calculateSevenNumber } from "../seven-number"
 
-const BANGKOK_LAT = 13.75398
-const BANGKOK_LONG = 100.50144
+const BANGKOK_LAT = 13.752555
+const BANGKOK_LONG = 100.494066
 export const getServerThaiCalendarBySolarTime = createServerFn({
   method: "POST",
 })
@@ -49,8 +50,6 @@ export const getServerThaiCalendarBySolarTime = createServerFn({
     // SunCalc's UTC sunrise is accurate regardless of the server's local timezone.
     const birthTimeUTC = new Date(`${data.year}-${mo}-${dd}T${hh}:${mm}:00+07:00`)
 
-    console.log(birthTimeUTC, sunrise.sunrise, birthTimeUTC < sunrise.sunrise)
-
     if (birthTimeUTC < sunrise.sunrise) {
       const prevDay = new Date(dateOfBirth)
       prevDay.setDate(prevDay.getDate() - 1)
@@ -59,11 +58,25 @@ export const getServerThaiCalendarBySolarTime = createServerFn({
       if (prevDayQuery.length > 0) {
         // Compute day-of-week from date components to avoid server timezone issues
         const effectiveDate = new Date(data.year, data.month - 1, data.date - 1)
-        return { ...returnQuery, dayOfWeek: effectiveDate.getDay() }
+        const dayOfWeek = effectiveDate.getDay()
+        const matrix = returnQuery.animalYear
+          ? calculateSevenNumber({ dayOfWeek, lunarMonth: returnQuery.lunarMonth ?? data.month, animalYear: returnQuery.animalYear })
+          : undefined
+        // Convert SunCalc UTC sunrise to Bangkok time (UTC+7) as HH:MM string
+        const sunriseTime = new Date(sunrise.sunrise.getTime() + 7 * 60 * 60 * 1000)
+          .toISOString().slice(11, 16)
+        return { ...returnQuery, dayOfWeek, matrix, sunriseTime }
       }
     }
 
     // Born after sunrise — use the calendar date as-is
     const effectiveDate = new Date(data.year, data.month - 1, data.date)
-    return { ...returnQuery, dayOfWeek: effectiveDate.getDay() }
+    const dayOfWeek = effectiveDate.getDay()
+    const matrix = returnQuery.animalYear
+      ? calculateSevenNumber({ dayOfWeek, lunarMonth: returnQuery.lunarMonth ?? data.month, animalYear: returnQuery.animalYear })
+      : undefined
+    // Convert SunCalc UTC sunrise to Bangkok time (UTC+7) as HH:MM string
+    const sunriseTime = new Date(sunrise.sunrise.getTime() + 7 * 60 * 60 * 1000)
+      .toISOString().slice(11, 16)
+    return { ...returnQuery, dayOfWeek, matrix, sunriseTime }
   })

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TarotIndexRouteImport } from './routes/tarot/index'
 import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
 import { Route as ProtectedMeRouteImport } from './routes/_protected/me'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -28,6 +29,11 @@ const ProtectedRoute = ProtectedRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarotIndexRoute = TarotIndexRouteImport.update({
+  id: '/tarot/',
+  path: '/tarot/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SevenNumberIndexRoute = SevenNumberIndexRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/signin': typeof SigninRoute
   '/me': typeof ProtectedMeRoute
   '/seven-number/': typeof SevenNumberIndexRoute
+  '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
@@ -58,6 +65,7 @@ export interface FileRoutesByTo {
   '/signin': typeof SigninRoute
   '/me': typeof ProtectedMeRoute
   '/seven-number': typeof SevenNumberIndexRoute
+  '/tarot': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
@@ -67,13 +75,20 @@ export interface FileRoutesById {
   '/signin': typeof SigninRoute
   '/_protected/me': typeof ProtectedMeRoute
   '/seven-number/': typeof SevenNumberIndexRoute
+  '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin' | '/me' | '/seven-number/' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/signin'
+    | '/me'
+    | '/seven-number/'
+    | '/tarot/'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/me' | '/seven-number' | '/api/auth/$'
+  to: '/' | '/signin' | '/me' | '/seven-number' | '/tarot' | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -81,6 +96,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/_protected/me'
     | '/seven-number/'
+    | '/tarot/'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
@@ -89,6 +105,7 @@ export interface RootRouteChildren {
   ProtectedRoute: typeof ProtectedRouteWithChildren
   SigninRoute: typeof SigninRoute
   SevenNumberIndexRoute: typeof SevenNumberIndexRoute
+  TarotIndexRoute: typeof TarotIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -113,6 +130,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarot/': {
+      id: '/tarot/'
+      path: '/tarot'
+      fullPath: '/tarot/'
+      preLoaderRoute: typeof TarotIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/seven-number/': {
@@ -156,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProtectedRoute: ProtectedRouteWithChildren,
   SigninRoute: SigninRoute,
   SevenNumberIndexRoute: SevenNumberIndexRoute,
+  TarotIndexRoute: TarotIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

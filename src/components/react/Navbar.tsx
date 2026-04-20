@@ -17,7 +17,6 @@ const navLinks = [
     subpage: [
       { to: "/tarot", label: "ไพ่ยิปซี" },
       { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" },
-      { to: "/horary", label: "จับยาม" }
     ]
   },
   {
@@ -48,9 +47,12 @@ const Navbar: FC = () => {
 
           <Link
             to="/"
-            className="text-xl md:text-2xl markdown-font font-medium tracking-tight inline-flex items-center select-none hover:text-primary dark:hover:text-teal-300 transition-colors"
+            className="group text-xl md:text-2xl markdown-font font-medium tracking-tight inline-flex items-center select-none transition-colors"
           >
-            โหรา <RiSparklingFill className="ml-1" />
+            <span className="transition-all duration-300 group-hover:text-primary dark:group-hover:text-teal-300">
+              โหรา
+            </span>
+            <RiSparklingFill className="ml-1 text-yellow-400 transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
           </Link>
         </div>
 
