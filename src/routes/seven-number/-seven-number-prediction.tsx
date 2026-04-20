@@ -2,10 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 const SevenNumberPrediction = () => {
   return (
-    <Card className="w-full ">
+    <Card className="w-full">
       <CardHeader>
         <CardTitle>
-          ตารางเลขเจ็ดตัวเก้าฐาน
+          คำทำนาย
         </CardTitle>
       </CardHeader>
       <CardContent>

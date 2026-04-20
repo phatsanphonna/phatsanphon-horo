@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes"
 import Footer from "@/components/react/Footer"
 import { buttonVariants } from "../components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -83,15 +84,17 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           defaultTheme="system"
           disableTransitionOnChange
         >
-          <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
-            <Navbar />
+          <TooltipProvider>
+            <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
+              <Navbar />
 
-            <main className="container mx-auto my-4 px-4 max-w-6xl">
-              {children}
-            </main>
+              <main className="container mx-auto my-4 px-4 max-w-6xl">
+                {children}
+              </main>
 
-            <Footer />
-          </div>
+              <Footer />
+            </div>
+          </TooltipProvider>
         </ThemeProvider>
         <TanStackDevtools
           config={{

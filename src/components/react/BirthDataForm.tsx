@@ -1,9 +1,14 @@
-import { RiNumbersLine } from "@remixicon/react";
+import { RiNumbersLine, RiQuestionLine } from "@remixicon/react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 export const DAYS = Array.from({ length: 31 }, (_, i) => ({
   value: i + 1,
@@ -190,7 +195,31 @@ export function BirthDataForm({ form, showName = true, showSex = true }: BirthDa
 
       {/* Line 4: Birth Time */}
       <div className="flex flex-col gap-2">
-        <Label>เวลาที่เกิด</Label>
+        <div className="flex items-center justify-between">
+          <Label>เวลาที่เกิด</Label>
+          <div className="flex items-center gap-1">
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              onClick={() => {
+                form.setFieldValue('timeHour', 7)
+                form.setFieldValue('timeMinute', 0)
+              }}
+              className="h-auto p-0 text-xs"
+            >
+              จำเวลาเกิดไม่ได้
+            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <RiQuestionLine className="w-3.5 h-3.5 text-muted-foreground/60 cursor-help" />
+              </TooltipTrigger>
+              <TooltipContent side="top">
+                หากไม่ทราบเวลาเกิด ระบบจะใช้เวลามาตรฐานคือ 07:00 น. ซึ่งผลการทำนายอาจมีความคลาดเคลื่อนจากเวลาเกิดจริงได้
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </div>
         <div className="flex flex-wrap items-center gap-1">
           <form.Field
             name="timeHour"
