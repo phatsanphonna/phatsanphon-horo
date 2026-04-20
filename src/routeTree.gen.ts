@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as HoraryIndexRouteImport } from './routes/horary/index'
+import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
 import { Route as ProtectedMeRouteImport } from './routes/_protected/me'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -30,9 +30,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HoraryIndexRoute = HoraryIndexRouteImport.update({
-  id: '/horary/',
-  path: '/horary/',
+const SevenNumberIndexRoute = SevenNumberIndexRouteImport.update({
+  id: '/seven-number/',
+  path: '/seven-number/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedMeRoute = ProtectedMeRouteImport.update({
@@ -50,14 +50,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
   '/me': typeof ProtectedMeRoute
-  '/horary/': typeof HoraryIndexRoute
+  '/seven-number/': typeof SevenNumberIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
   '/me': typeof ProtectedMeRoute
-  '/horary': typeof HoraryIndexRoute
+  '/seven-number': typeof SevenNumberIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
@@ -66,21 +66,21 @@ export interface FileRoutesById {
   '/_protected': typeof ProtectedRouteWithChildren
   '/signin': typeof SigninRoute
   '/_protected/me': typeof ProtectedMeRoute
-  '/horary/': typeof HoraryIndexRoute
+  '/seven-number/': typeof SevenNumberIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin' | '/me' | '/horary/' | '/api/auth/$'
+  fullPaths: '/' | '/signin' | '/me' | '/seven-number/' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/me' | '/horary' | '/api/auth/$'
+  to: '/' | '/signin' | '/me' | '/seven-number' | '/api/auth/$'
   id:
     | '__root__'
     | '/'
     | '/_protected'
     | '/signin'
     | '/_protected/me'
-    | '/horary/'
+    | '/seven-number/'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
@@ -88,7 +88,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProtectedRoute: typeof ProtectedRouteWithChildren
   SigninRoute: typeof SigninRoute
-  HoraryIndexRoute: typeof HoraryIndexRoute
+  SevenNumberIndexRoute: typeof SevenNumberIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -115,11 +115,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/horary/': {
-      id: '/horary/'
-      path: '/horary'
-      fullPath: '/horary/'
-      preLoaderRoute: typeof HoraryIndexRouteImport
+    '/seven-number/': {
+      id: '/seven-number/'
+      path: '/seven-number'
+      fullPath: '/seven-number/'
+      preLoaderRoute: typeof SevenNumberIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected/me': {
@@ -155,7 +155,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProtectedRoute: ProtectedRouteWithChildren,
   SigninRoute: SigninRoute,
-  HoraryIndexRoute: HoraryIndexRoute,
+  SevenNumberIndexRoute: SevenNumberIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
