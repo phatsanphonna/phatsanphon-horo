@@ -110,11 +110,13 @@ function RouteComponent() {
           data: {
             date: value.day,
             month: value.month,
-            year: value.year
+            year: value.year,
+            timeHour: value.timeHour,
+            timeMinute: value.timeMinute
           }
         })
 
-        console.log(result, result && 'error' in result)
+        console.log(result)
 
         if (result && 'error' in result) {
           return toast.error(result.error)

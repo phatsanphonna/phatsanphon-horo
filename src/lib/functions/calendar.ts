@@ -1,7 +1,10 @@
 import { createServerFn } from "@tanstack/react-start"
 import z from "zod"
 import { queryThaiCalendarBySolarTime } from "../db/query/calendar"
+import SunCalc from "suncalc"
 
+const BANGKOK_LAT = 13.75398
+const BANGKOK_LONG = 100.50144
 export const getServerThaiCalendarBySolarTime = createServerFn({
   method: "POST",
 })
@@ -10,10 +13,18 @@ export const getServerThaiCalendarBySolarTime = createServerFn({
       date: z.number().min(1).max(31),
       month: z.number().min(1).max(12),
       year: z.number(),
+      timeHour: z.number().min(0).max(23),
+      timeMinute: z.number().min(0).max(59)
     })
   )
   .handler(async ({ data }) => {
-    const dateOfBirth = `${data.year}-${data.month}-${data.date}`
+    const dd = String(data.date).padStart(2, '0')
+    const mo = String(data.month).padStart(2, '0')
+    const hh = String(data.timeHour).padStart(2, '0')
+    const mm = String(data.timeMinute).padStart(2, '0')
+
+    // Use properly padded ISO date to avoid Invalid Date from new Date("2004-9-5")
+    const dateOfBirth = `${data.year}-${mo}-${dd}`
 
     const query = await queryThaiCalendarBySolarTime(dateOfBirth)
 
@@ -21,5 +32,38 @@ export const getServerThaiCalendarBySolarTime = createServerFn({
       return { error: "ไม่พบวันเดือนปีที่ต้องการ" }
     }
 
-    return query[0]
+    // SunCalc expects a real Date object — padded ISO string parses correctly as UTC midnight
+    const sunrise = SunCalc.getTimes(
+      new Date(dateOfBirth),
+      BANGKOK_LAT,
+      BANGKOK_LONG
+    )
+
+    const returnQuery = {
+      ...query[0],
+      timeHour: data.timeHour,
+      timeMinute: data.timeMinute,
+    }
+
+    // Construct birth time with Bangkok's UTC+7 offset so comparison against
+    // SunCalc's UTC sunrise is accurate regardless of the server's local timezone.
+    const birthTimeUTC = new Date(`${data.year}-${mo}-${dd}T${hh}:${mm}:00+07:00`)
+
+    console.log(birthTimeUTC, sunrise.sunrise, birthTimeUTC < sunrise.sunrise)
+
+    if (birthTimeUTC < sunrise.sunrise) {
+      const prevDay = new Date(dateOfBirth)
+      prevDay.setDate(prevDay.getDate() - 1)
+      const prevDayStr = prevDay.toISOString().split('T')[0]
+      const prevDayQuery = await queryThaiCalendarBySolarTime(prevDayStr)
+      if (prevDayQuery.length > 0) {
+        // Compute day-of-week from date components to avoid server timezone issues
+        const effectiveDate = new Date(data.year, data.month - 1, data.date - 1)
+        return { ...returnQuery, dayOfWeek: effectiveDate.getDay() }
+      }
+    }
+
+    // Born after sunrise — use the calendar date as-is
+    const effectiveDate = new Date(data.year, data.month - 1, data.date)
+    return { ...returnQuery, dayOfWeek: effectiveDate.getDay() }
   })
