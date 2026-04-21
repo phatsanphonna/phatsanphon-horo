@@ -145,3 +145,11 @@ body {
 .markdown-font {
   font-family: "IBM Plex Sans Thai Looped", sans-serif;
 }
+
+#nprogress .bar {
+  background: var(--primary) !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--primary), 0 0 5px var(--primary) !important;
+}

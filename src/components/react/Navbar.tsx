@@ -73,7 +73,7 @@ const Navbar: FC = () => {
                   <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
                   {link.subpage && (
                     <NavigationMenuContent>
-                      <ul className="grid w-[240px] gap-1">
+                      <ul className="grid w-[150px] gap-1">
                         {link.subpage.map((subpage) => (
                           <li key={subpage.to}>
                             <NavigationMenuLink asChild>

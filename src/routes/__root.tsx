@@ -1,6 +1,9 @@
-import { HeadContent, Link, Scripts, createRootRoute } from "@tanstack/react-router"
+import { HeadContent, Link, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
+import { useEffect } from "react"
+import NProgress from "nprogress"
+import nprogressCss from "nprogress/nprogress.css?url"
 
 import appCss from "../styles.css?url"
 import Navbar from "@/components/react/Navbar"
@@ -9,6 +12,22 @@ import Footer from "@/components/react/Footer"
 import { buttonVariants } from "../components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+
+NProgress.configure({ showSpinner: false })
+
+function RouterProgress() {
+  const isLoading = useRouterState({ select: (s) => s.status === "pending" })
+
+  useEffect(() => {
+    if (isLoading) {
+      NProgress.start()
+    } else {
+      NProgress.done()
+    }
+  }, [isLoading])
+
+  return null
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -28,6 +47,10 @@ export const Route = createRootRoute({
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "stylesheet",
+        href: nprogressCss,
       },
     ],
   }),
@@ -108,6 +131,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           ]}
         />
         <Toaster richColors position="top-center" />
+        <RouterProgress />
         <Scripts />
       </body>
     </html>
