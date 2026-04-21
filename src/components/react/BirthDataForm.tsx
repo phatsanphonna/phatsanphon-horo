@@ -1,9 +1,12 @@
+import { useEffect } from "react";
 import { RiNumbersLine, RiQuestionLine } from "@remixicon/react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { VirtualSelect } from "@/components/react/VirtualSelect";
 import {
   Tooltip,
   TooltipContent,
@@ -14,6 +17,10 @@ export const DAYS = Array.from({ length: 31 }, (_, i) => ({
   value: i + 1,
   label: (i + 1).toString().padStart(2, '0')
 }))
+
+export const getDaysInMonth = (month: number, year: number) => {
+  return new Date(year, month, 0).getDate();
+}
 
 export const MONTHS = [
   { value: 1, label: 'มกราคม' },
@@ -56,6 +63,47 @@ interface BirthDataFormProps {
 }
 
 export function BirthDataForm({ form, showName = true, showSex = true }: BirthDataFormProps) {
+  return (
+    <form.Subscribe
+      selector={(state: any) => [state.values.day, state.values.month, state.values.year]}
+      children={([selectedDay, selectedMonth, selectedYear]: any) => {
+        const maxDays = getDaysInMonth(selectedMonth, selectedYear)
+        const availableDays = DAYS.slice(0, maxDays)
+
+        return (
+          <BirthDataFormInner 
+            form={form} 
+            selectedDay={selectedDay} 
+            selectedMonth={selectedMonth} 
+            selectedYear={selectedYear}
+            maxDays={maxDays}
+            availableDays={availableDays}
+            showName={showName}
+            showSex={showSex}
+          />
+        )
+      }}
+    />
+  );
+}
+
+function BirthDataFormInner({ 
+  form, 
+  selectedDay, 
+  selectedMonth, 
+  selectedYear, 
+  maxDays, 
+  availableDays, 
+  showName, 
+  showSex 
+}: any) {
+  // Auto-adjust day if it exceeds the max days of the new month/year
+  useEffect(() => {
+    if (selectedDay > maxDays) {
+      form.setFieldValue('day', maxDays)
+    }
+  }, [selectedMonth, selectedYear, maxDays, selectedDay, form])
+
   return (
     <div className="flex flex-col gap-6">
       {/* Line 1: Name */}
@@ -131,63 +179,42 @@ export function BirthDataForm({ form, showName = true, showSex = true }: BirthDa
           <form.Field
             name="day"
             children={(field: any) => (
-              <Select
-                value={field.state.value.toString()}
-                onValueChange={(val) => field.handleChange(Number(val))}
-              >
-                <SelectTrigger className="w-20">
-                  <SelectValue placeholder="วันที่" />
-                </SelectTrigger>
-                <SelectContent>
-                  {DAYS.map((d) => (
-                    <SelectItem key={d.value} value={d.value.toString()}>
-                      {d.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <VirtualSelect
+                options={availableDays}
+                value={field.state.value}
+                onValueChange={(val) => field.handleChange(val)}
+                placeholder="วันที่"
+                className="w-20"
+                aria-label="วันที่"
+              />
             )}
           />
 
           <form.Field
             name="month"
             children={(field: any) => (
-              <Select
-                value={field.state.value.toString()}
-                onValueChange={(val) => field.handleChange(Number(val))}
-              >
-                <SelectTrigger className="w-44">
-                  <SelectValue placeholder="เดือน" />
-                </SelectTrigger>
-                <SelectContent>
-                  {MONTHS.map((m) => (
-                    <SelectItem key={m.value} value={m.value.toString()}>
-                      {m.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <VirtualSelect
+                options={MONTHS}
+                value={field.state.value}
+                onValueChange={(val) => field.handleChange(val)}
+                placeholder="เดือน"
+                className="w-44"
+                aria-label="เดือน"
+              />
             )}
           />
 
           <form.Field
             name="year"
             children={(field: any) => (
-              <Select
-                value={field.state.value.toString()}
-                onValueChange={(val) => field.handleChange(Number(val))}
-              >
-                <SelectTrigger className="w-36">
-                  <SelectValue placeholder="ปี" />
-                </SelectTrigger>
-                <SelectContent className="max-h-[300px]">
-                  {YEARS.map((y) => (
-                    <SelectItem key={y.value} value={y.value.toString()}>
-                      {y.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <VirtualSelect
+                options={YEARS}
+                value={field.state.value}
+                onValueChange={(val) => field.handleChange(val)}
+                placeholder="ปี"
+                className="w-36"
+                aria-label="ปี"
+              />
             )}
           />
         </div>
@@ -224,42 +251,28 @@ export function BirthDataForm({ form, showName = true, showSex = true }: BirthDa
           <form.Field
             name="timeHour"
             children={(field: any) => (
-              <Select
-                value={field.state.value.toString()}
-                onValueChange={(val) => field.handleChange(Number(val))}
-              >
-                <SelectTrigger aria-label="ชั่วโมง" className="w-24">
-                  <SelectValue placeholder="ชม." />
-                </SelectTrigger>
-                <SelectContent className="max-h-[300px]">
-                  {HOURS.map((hour) => (
-                    <SelectItem key={hour.value} value={hour.value.toString()}>
-                      {hour.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <VirtualSelect
+                options={HOURS}
+                value={field.state.value}
+                onValueChange={(val) => field.handleChange(val)}
+                placeholder="ชม."
+                className="w-24"
+                aria-label="ชั่วโมง"
+              />
             )}
           />
           <span className="text-muted-foreground">:</span>
           <form.Field
             name="timeMinute"
             children={(field: any) => (
-              <Select
-                value={field.state.value.toString()}
-                onValueChange={(val) => field.handleChange(Number(val))}
-              >
-                <SelectTrigger aria-label="นาที" className="w-24">
-                  <SelectValue placeholder="นาที" />
-                </SelectTrigger>
-                <SelectContent className="max-h-[300px]">
-                  {MINUTES.map((min) => (
-                    <SelectItem key={min.value} value={min.value.toString()}>
-                      {min.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <VirtualSelect
+                options={MINUTES}
+                value={field.state.value}
+                onValueChange={(val) => field.handleChange(val)}
+                placeholder="นาที"
+                className="w-24"
+                aria-label="นาที"
+              />
             )}
           />
           <span className="text-sm text-muted-foreground ml-1">น.</span>
@@ -286,7 +299,7 @@ export function BirthDataFormSkeleton({ showName = true, showSex = true }: { sho
       )}
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-40" />
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Skeleton className="h-10 w-20" />
           <Skeleton className="h-10 w-44" />
           <Skeleton className="h-10 w-32" />
@@ -294,7 +307,7 @@ export function BirthDataFormSkeleton({ showName = true, showSex = true }: { sho
       </div>
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-24" />
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2 items-center">
           <Skeleton className="h-10 w-24" />
           <Skeleton className="h-10 w-24" />
         </div>

@@ -7,7 +7,7 @@
 
 /** Maps solar month (1–12) to a Seven Number base (1–7). */
 function calculateMonthOfSevenNumber(month: number): number {
-  return (month - 1 % 7) + 1
+  return ((month - 1) % 7) + 1
 }
 
 interface SevenNumberInput {
@@ -21,7 +21,8 @@ interface SevenNumberInput {
 
 export function calculateSevenNumber({ dayOfWeek, lunarMonth, animalYear }: SevenNumberInput): number[][] {
   // Base inputs (all 1–7 in Thai seven-number convention)
-  const sevenNumberDOW = (dayOfWeek + 1) % 7          // Sun→1, Mon→2, …, Sat→0 (represents 7)
+  // dayOfWeek: 0=Sun, 1=Mon ... 6=Sat
+  const sevenNumberDOW = dayOfWeek === 0 ? 1 : dayOfWeek + 1
   const sevenNumberMonth = calculateMonthOfSevenNumber(lunarMonth)
   const sevenNumberZodiac = ((animalYear - 1) % 7) + 1
 

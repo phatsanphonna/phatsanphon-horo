@@ -11,9 +11,11 @@ import { toast } from 'sonner'
 import { Spinner } from '@/components/ui/spinner'
 import { RiArrowLeftLine } from '@remixicon/react'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useEffect } from 'react'
+import { useEffect, useCallback } from 'react'
 import { BirthDataForm, BirthDataFormSkeleton } from '@/components/react/BirthDataForm'
 import SevenNumberPrediction from './-seven-number-prediction'
+import { RiLoader5Line, RiCheckLine } from '@remixicon/react'
+import { cn } from '@/lib/utils'
 
 const formSchema = z.object({
   name: z.string(),
@@ -23,6 +25,12 @@ const formSchema = z.object({
   timeHour: z.number().min(0).max(23),
   timeMinute: z.number().min(0).max(59),
   sex: z.enum(['M', 'F'])
+}).refine((data) => {
+  const maxDays = new Date(data.year, data.month, 0).getDate()
+  return data.day <= maxDays
+}, {
+  message: "วันที่ไม่ถูกต้องสำหรับเดือนนี้",
+  path: ["day"]
 })
 
 
@@ -35,7 +43,10 @@ function RouteComponent() {
 
   const [calendarData, setCalendarData] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [loadingStep, setLoadingStep] = useState(0) // 0: Idle, 1: Step 1, 2: Step 2, 3: Success
   const [isMounted, setIsMounted] = useState(false)
+
+  const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
   useEffect(() => {
     setIsMounted(true)
@@ -66,8 +77,18 @@ function RouteComponent() {
       }
 
       setIsLoading(true)
+      setLoadingStep(1)
+
+      const step1Delay = Math.floor(Math.random() * (800 - 400 + 1) + 400)
+      const step2Delay = Math.floor(Math.random() * (1200 - 600 + 1) + 600)
+
       try {
-        const result = await getThaiCalendar({
+        // Step 1: Simulate Calendar Calculation
+        await wait(step1Delay)
+        setLoadingStep(2)
+
+        // Step 2: Fetch actual data + Simulate Chart setup
+        const resultPromise = getThaiCalendar({
           data: {
             date: value.day,
             month: value.month,
@@ -77,25 +98,34 @@ function RouteComponent() {
           }
         })
 
-        console.log(result)
+        await wait(step2Delay)
+        const result = await resultPromise
 
         if (result && 'error' in result) {
+          setLoadingStep(0)
           return toast.error(result.error)
         }
 
+        setLoadingStep(3)
+        await wait(200) // Small breather
         setCalendarData(result)
       } catch (error) {
         console.error(error)
         toast.error('เกิดข้อผิดพลาดในการดึงข้อมูลปฏิทิน')
+        setLoadingStep(0)
       } finally {
         setIsLoading(false)
+        setLoadingStep(0)
       }
     }
   })
 
   return (
     <div className="flex flex-col items-center gap-8 py-10 px-4 max-w-4xl mx-auto w-full">
-      <h1 className='text-left font-bold text-4xl text-primary w-full'>เลขเจ็ดตัวเก้าฐาน</h1>
+      <div className='w-full'>
+        <h1 className='text-left font-bold text-4xl text-primary w-full'>ดูดวงเลขเจ็ดตัวเก้าฐาน</h1>
+        {/* <p className="text-left text-muted-foreground">ผู้จัดทำได้</p> */}
+      </div>
       {!calendarData && (
         <Card className='w-full'>
           <CardHeader>
@@ -122,11 +152,53 @@ function RouteComponent() {
                 <BirthDataForm form={form} />
 
                 <form.Subscribe
-                  selector={(state) => [state.canSubmit]}
-                  children={([canSubmit]) => (
-                    <Button type="submit" disabled={!canSubmit || isLoading} className="w-fit px-8" size='lg'>
-                      {isLoading && <Spinner />} คำนวณดวงชะตา
-                    </Button>
+                  selector={(state: any) => [state.canSubmit]}
+                  children={([canSubmit]: any) => (
+                    <div className="flex flex-col gap-4">
+                      {isLoading && (
+                        <div className="bg-muted/30 rounded-lg p-5 border border-border/50 space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                          <div className="flex items-center gap-3">
+                            {loadingStep === 1 ? (
+                              <RiLoader5Line className="size-5 text-primary animate-spin" />
+                            ) : (
+                              <RiCheckLine className="size-5 text-teal-500 font-bold" />
+                            )}
+                            <span className={cn(
+                              "text-sm",
+                              loadingStep === 1 ? "text-foreground font-medium" : "text-muted-foreground"
+                            )}>
+                              กำลังคำนวณวันเดือนปีเกิดและปฏิทินจันทรคติ
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-3">
+                            {loadingStep < 2 ? (
+                              <div className="size-5 rounded-full border-2 border-muted" />
+                            ) : loadingStep === 2 ? (
+                              <RiLoader5Line className="size-5 text-primary animate-spin" />
+                            ) : (
+                              <RiCheckLine className="size-5 text-teal-500 font-bold" />
+                            )}
+                            <span className={cn(
+                              "text-sm transition-all duration-300",
+                              loadingStep === 2 ? "text-foreground font-medium" : "text-muted-foreground",
+                              loadingStep < 2 && "text-muted-foreground/50"
+                            )}>
+                              กำลังวิเคราะห์พื้นดวงและเขียนดวงเลขเจ็ดตัวเก้าฐาน
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      <Button
+                        type="submit"
+                        disabled={!canSubmit || isLoading}
+                        className={cn("w-fit px-8", isLoading && "opacity-50 pointer-events-none")}
+                        size='lg'
+                      >
+                        {isLoading && <Spinner />} ทำนายดวงชะตา
+                      </Button>
+                    </div>
                   )}
                 />
               </form>
