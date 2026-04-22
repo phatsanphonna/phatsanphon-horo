@@ -12,6 +12,8 @@ import Footer from "@/components/react/Footer"
 import { buttonVariants } from "../components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { QueryClientProvider } from "@tanstack/react-query"
+import { queryClient } from "@/lib/tanstack-query/client"
 
 NProgress.configure({ showSpinner: false })
 
@@ -106,35 +108,39 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          disableTransitionOnChange
-        >
-          <TooltipProvider>
-            <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
-              <Navbar />
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            disableTransitionOnChange
+          >
+            <TooltipProvider>
+              <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
+                <Navbar />
 
-              <main className="container mx-auto my-4 px-4 max-w-6xl">
-                {children}
-              </main>
+                <main className="container mx-auto my-4 px-4 max-w-6xl">
+                  {children}
+                </main>
 
-              <Footer />
-            </div>
-          </TooltipProvider>
-        </ThemeProvider>
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+                <Footer />
+              </div>
+            </TooltipProvider>
+          </ThemeProvider>
+
+          <TanStackDevtools
+            config={{
+              position: "bottom-right",
+            }}
+            plugins={[
+              {
+                name: "Tanstack Router",
+                render: <TanStackRouterDevtoolsPanel />,
+              },
+            ]}
+          />
+        </QueryClientProvider>
         <Toaster richColors position="top-center" />
+
         <RouterProgress />
         <Scripts />
       </body>
