@@ -6,7 +6,23 @@ export interface DailyOmen {
   colorForbidden: string
   directionAuspicious: string
   lunarPhase: string
+  animalYearName: string
   isWanPhra: boolean
+}
+
+const ANIMAL_YEARS: Record<number, string> = {
+  1: 'ชวด',
+  2: 'ฉลู',
+  3: 'ขาล',
+  4: 'เถาะ',
+  5: 'มะโรง',
+  6: 'มะเส็ง',
+  7: 'มะเมีย',
+  8: 'มะแม',
+  9: 'วอก',
+  10: 'ระกา',
+  11: 'จอ',
+  12: 'กุน'
 }
 
 const DAYS_TH = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"]
@@ -51,11 +67,13 @@ export function getDailyOmens(date: Date = new Date()): DailyOmen {
 
   const lunar = getThaiLunarDate(date)
   let lunarPhase = "ไม่ทราบข้อมูล"
+  let animalYearName = ""
   let isWanPhra = false
 
   if (lunar) {
     const phaseStr = lunar.isWaxing ? "ขึ้น" : "แรม"
-    lunarPhase = `${phaseStr} ${lunar.lunarDay} ค่ำ เดือน ${lunar.lunarMonth}`
+    animalYearName = ANIMAL_YEARS[lunar.animalYear] || ""
+    lunarPhase = `${phaseStr} ${lunar.lunarDay} ค่ำ เดือน ${lunar.lunarMonth} ปี${animalYearName}`
     
     // Wan Phra logic: 8th and 15th (or 14th if it's the last day of a 29-day month)
     const is8th = lunar.lunarDay === 8
@@ -71,6 +89,7 @@ export function getDailyOmens(date: Date = new Date()): DailyOmen {
     colorForbidden: COLOR_MAP[activeDow].bad,
     directionAuspicious: DIRECTION_MAP[dow],
     lunarPhase,
+    animalYearName,
     isWanPhra,
   }
 }
