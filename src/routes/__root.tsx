@@ -14,7 +14,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { queryClient } from "@/lib/tanstack-query-client"
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 
 NProgress.configure({ showSpinner: false })
 
