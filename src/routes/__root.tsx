@@ -42,6 +42,10 @@ export const Route = createRootRoute({
       {
         title: "ภัทร์สรรพ์พร.โหรา (Phatsanphon.horo)",
       },
+      {
+        property: "og:title",
+        content: "ภัทร์สรรพ์พร.โหรา (Phatsanphon.horo)",
+      },
     ],
     links: [
       {

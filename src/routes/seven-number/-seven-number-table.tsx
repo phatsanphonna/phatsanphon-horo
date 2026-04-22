@@ -1,5 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { RiFullscreenLine } from "@remixicon/react"
 
 interface SevenNumberTableProps {
   matrix: number[][]
@@ -72,64 +81,89 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
     }))
   )
 
-  return (
-    <Card className="w-full overflow-x-auto">
-      <CardHeader>
-        <CardTitle>
-          ตารางเลขเจ็ดตัวเก้าฐาน
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full table-fixed border-collapse text-foreground">
-            <tbody>
-              {combined.map((row, rowIndex) => {
-                const isPredictiveRow = rowIndex === 3
-                const isSummaryRow = rowIndex >= 7
+  const renderTable = (isZoomed = false) => (
+    <div className={cn("overflow-x-auto pb-4", isZoomed && "max-h-[70vh] overflow-y-auto")}>
+      <table className={cn("w-full table-fixed border-collapse text-foreground", isZoomed && "min-w-[600px] md:min-w-full")}>
+        <tbody>
+          {combined.map((row, rowIndex) => {
+            const isPredictiveRow = rowIndex === 3
+            const isSummaryRow = rowIndex >= 7
 
-                return (
-                  <tr
-                    key={rowIndex}
+            return (
+              <tr
+                key={rowIndex}
+                className={cn(
+                  "transition-colors hover:bg-muted/50",
+                  isSummaryRow && "bg-muted/30"
+                )}
+              >
+                <td className={cn(
+                  "p-2 text-[10px] md:text-xs text-muted-foreground whitespace-nowrap align-middle border-r border-border/50",
+                  !isZoomed && "hidden md:table-cell"
+                )}>
+                  ฐานที่ {rowIndex + 1}
+                </td>
+                {row.map((cell, colIndex) => (
+                  <td
+                    key={colIndex}
                     className={cn(
-                      "transition-colors hover:bg-muted/50",
-                      isSummaryRow && "bg-muted/30"
+                      'p-1.5 md:p-2 text-center align-middle relative group',
+                      fillBorder(rowIndex, colIndex)
                     )}
                   >
-                    <td className="p-2 text-[10px] md:text-xs text-muted-foreground hidden md:table-cell whitespace-nowrap align-middle border-r border-border/50">
-                      ฐานที่ {rowIndex + 1}
-                    </td>
-                    {row.map((cell, colIndex) => (
-                      <td
-                        key={colIndex}
-                        className={cn(
-                          'p-1.5 md:p-2 text-center align-middle relative group',
-                          fillBorder(rowIndex, colIndex)
-                        )}
-                      >
-                        <div className="flex flex-col items-center gap-0.5">
-                          <span className={cn(
-                            "text-sm md:text-lg font-bold tracking-tight",
-                            isPredictiveRow ? "text-primary dark:text-teal-400" : "text-foreground/90"
-                          )}>
-                            {cell.value}
-                          </span>
-                          {(cell.word || rowIndex === 3) && (
-                            <span className={cn(
-                              "text-[8px] md:text-[11px] leading-tight font-medium",
-                              isPredictiveRow ? "text-primary/70 dark:text-teal-400/70" : "text-muted-foreground/80"
-                            )}>
-                              {rowIndex === 3 ? (STAR_POWER[cell.value] ?? '') : cell.word}
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                    ))}
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+                    <div className="flex flex-col items-center gap-0.5">
+                      <span className={cn(
+                        "font-bold tracking-tight",
+                        isZoomed ? "text-lg md:text-2xl" : "text-sm md:text-lg",
+                        isPredictiveRow ? "text-primary dark:text-teal-400" : "text-foreground/90"
+                      )}>
+                        {cell.value}
+                      </span>
+                      {(cell.word || rowIndex === 3) && (
+                        <span className={cn(
+                          "leading-tight font-medium",
+                          isZoomed ? "text-[10px] md:text-sm" : "text-[8px] md:text-[11px]",
+                          isPredictiveRow ? "text-primary/70 dark:text-teal-400/70" : "text-muted-foreground/80"
+                        )}>
+                          {rowIndex === 3 ? (STAR_POWER[cell.value] ?? '') : cell.word}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                ))}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+
+  return (
+    <Card className="w-full">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+        <CardTitle className="text-xl">
+          ตารางเลขเจ็ดตัวเก้าฐาน
+        </CardTitle>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+              <RiFullscreenLine className="size-5" />
+              <span className="sr-only">Zoom chart</span>
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-[95vw] w-full md:max-w-4xl p-6">
+            <DialogHeader>
+              <DialogTitle className="text-xl">ตารางเลขเจ็ดตัวเก้าฐาน</DialogTitle>
+            </DialogHeader>
+            <div className="mt-2 min-w-0 w-full">
+              {renderTable(true)}
+            </div>
+          </DialogContent>
+        </Dialog>
+      </CardHeader>
+      <CardContent>
+        {renderTable(false)}
       </CardContent>
     </Card>
   )

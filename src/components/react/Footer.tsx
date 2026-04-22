@@ -11,11 +11,11 @@ const Footer: FC = () => {
     <footer className="py-6 md:py-8 border-t border-border/40 mt-10">
       <div className="container max-w-6xl mx-auto px-4 flex flex-col items-center justify-center gap-2">
         <p className="text-sm text-muted-foreground text-center">
-          Built with 🌟 by{" "}
+          Built with 🪄 by{" "}
           <HoverCard>
             <HoverCardTrigger asChild>
               <a
-                href="https://github.com/phatsanphonna"
+                href="https://phatsanphon.com"
                 target="_blank"
                 rel="noreferrer"
                 className="font-medium text-foreground hover:text-primary transition-all underline decoration-border/50 underline-offset-4 cursor-pointer"
