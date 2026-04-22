@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as DateOfBirthRouteImport } from './routes/date-of-birth'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TarotIndexRouteImport } from './routes/tarot/index'
@@ -33,6 +34,11 @@ const SigninRoute = SigninRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DateOfBirthRoute = DateOfBirthRouteImport.update({
+  id: '/date-of-birth',
+  path: '/date-of-birth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedRoute = ProtectedRouteImport.update({
@@ -103,6 +109,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/date-of-birth': typeof DateOfBirthRoute
   '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
   '/api-keys': typeof ProtectedApiKeysRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/date-of-birth': typeof DateOfBirthRoute
   '/signin': typeof SigninRoute
   '/api-keys': typeof ProtectedApiKeysRoute
   '/me': typeof ProtectedMeRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_protected': typeof ProtectedRouteWithChildren
+  '/date-of-birth': typeof DateOfBirthRoute
   '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
   '/_protected/api-keys': typeof ProtectedApiKeysRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/date-of-birth'
     | '/docs'
     | '/signin'
     | '/api-keys'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/date-of-birth'
     | '/signin'
     | '/api-keys'
     | '/me'
@@ -186,6 +197,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_protected'
+    | '/date-of-birth'
     | '/docs'
     | '/signin'
     | '/_protected/api-keys'
@@ -204,6 +216,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProtectedRoute: typeof ProtectedRouteWithChildren
+  DateOfBirthRoute: typeof DateOfBirthRoute
   DocsRoute: typeof DocsRouteWithChildren
   SigninRoute: typeof SigninRoute
   ApiLunarDateRoute: typeof ApiLunarDateRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/date-of-birth': {
+      id: '/date-of-birth'
+      path: '/date-of-birth'
+      fullPath: '/date-of-birth'
+      preLoaderRoute: typeof DateOfBirthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected': {
@@ -356,6 +376,7 @@ const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProtectedRoute: ProtectedRouteWithChildren,
+  DateOfBirthRoute: DateOfBirthRoute,
   DocsRoute: DocsRouteWithChildren,
   SigninRoute: SigninRoute,
   ApiLunarDateRoute: ApiLunarDateRoute,

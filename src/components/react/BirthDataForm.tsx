@@ -1,12 +1,15 @@
 import { useEffect } from "react";
-import { RiNumbersLine, RiQuestionLine } from "@remixicon/react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { VirtualSelect } from "@/components/react/VirtualSelect";
+import { authClient } from "@/lib/auth-client";
+import { listSavedBirthDates } from "@/lib/functions/date-of-birth";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { RiUserSharedLine, RiCake2Line, RiNumbersLine, RiQuestionLine } from "@remixicon/react";
 import {
   Tooltip,
   TooltipContent,
@@ -71,10 +74,10 @@ export function BirthDataForm({ form, showName = true, showSex = true }: BirthDa
         const availableDays = DAYS.slice(0, maxDays)
 
         return (
-          <BirthDataFormInner 
-            form={form} 
-            selectedDay={selectedDay} 
-            selectedMonth={selectedMonth} 
+          <BirthDataFormInner
+            form={form}
+            selectedDay={selectedDay}
+            selectedMonth={selectedMonth}
             selectedYear={selectedYear}
             maxDays={maxDays}
             availableDays={availableDays}
@@ -87,16 +90,25 @@ export function BirthDataForm({ form, showName = true, showSex = true }: BirthDa
   );
 }
 
-function BirthDataFormInner({ 
-  form, 
-  selectedDay, 
-  selectedMonth, 
-  selectedYear, 
-  maxDays, 
-  availableDays, 
-  showName, 
-  showSex 
+function BirthDataFormInner({
+  form,
+  selectedDay,
+  selectedMonth,
+  selectedYear,
+  maxDays,
+  availableDays,
+  showName,
+  showSex
 }: any) {
+  const { data: session } = authClient.useSession()
+  const listSavedBirthDatesFn = useServerFn(listSavedBirthDates)
+
+  const { data: savedDates } = useQuery({
+    queryKey: ['saved-birth-dates'],
+    queryFn: () => listSavedBirthDatesFn(),
+    enabled: !!session
+  })
+
   // Auto-adjust day if it exceeds the max days of the new month/year
   useEffect(() => {
     if (selectedDay > maxDays) {
@@ -106,6 +118,36 @@ function BirthDataFormInner({
 
   return (
     <div className="flex flex-col gap-6">
+      {/* Saved Profiles Quick Select */}
+      {session && savedDates && savedDates.length > 0 && (
+        <div className="flex flex-col gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
+          <div className="flex items-center gap-2 mb-1">
+            <RiUserSharedLine className="size-4 text-primary" />
+            <Label className="text-xs font-semibold text-primary uppercase tracking-wider">เลือกจากที่บันทึกไว้</Label>
+          </div>
+          <Select onValueChange={(id) => {
+            const selected = savedDates.find(d => d.id === id)
+            if (selected) {
+              form.setFieldValue('name', selected.name)
+              form.setFieldValue('day', selected.day)
+              form.setFieldValue('month', selected.month)
+              form.setFieldValue('year', selected.year)
+            }
+          }}>
+            <SelectTrigger className="bg-background">
+              <SelectValue placeholder="เลือกรายชื่อที่บันทึกไว้..." />
+            </SelectTrigger>
+            <SelectContent>
+              {savedDates.map((d) => (
+                <SelectItem key={d.id} value={d.id}>
+                  {d.name} ({d.day}/{d.month}/{d.year + 543})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
       {/* Line 1: Name */}
       {showName && (
         <div className="flex flex-col gap-2 max-w-md">

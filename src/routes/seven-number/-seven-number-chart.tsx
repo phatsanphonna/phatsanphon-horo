@@ -1,6 +1,6 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import { Card, CardHeader, CardTitle, CardContent, CardAction } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { RiErrorWarningLine, RiMoonFill } from '@remixicon/react'
+import { RiCheckLine, RiErrorWarningLine, RiLoader4Line, RiMoonFill, RiSaveLine } from '@remixicon/react'
 import {
   Tooltip,
   TooltipContent,
@@ -8,6 +8,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import SevenNumberTable from './-seven-number-table'
+import { Button } from '@/components/ui/button'
+import { authClient } from '@/lib/auth-client'
+import { listSavedBirthDates, saveBirthDate } from '@/lib/functions/date-of-birth'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { useServerFn } from '@tanstack/react-start'
 
 interface SevenNumberChartProps {
   data: {
@@ -47,6 +53,55 @@ const ANIMAL_YEARS: Record<number, string> = {
 }
 
 const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
+  const saveBirthDateFn = useServerFn(saveBirthDate)
+  const listSavedBirthDatesFn = useServerFn(listSavedBirthDates)
+  const { data: session } = authClient.useSession()
+  const queryClient = useQueryClient()
+
+  const [year, month, day] = data.solarDate.split('-').map(Number)
+  const calendarDayOfWeek = new Date(year, month - 1, day).getDay()
+  const calendarDayName = THAI_DAYS[calendarDayOfWeek]
+  const isAdjusted = data.dayOfWeek !== calendarDayOfWeek
+  const isAnimalShifted = data.isAnimalYearShifted
+
+  const { data: savedDates } = useQuery({
+    queryKey: ['saved-birth-dates'],
+    queryFn: () => listSavedBirthDatesFn(),
+    enabled: !!session
+  })
+
+  const isAlreadySaved = savedDates?.some(d => 
+    d.name === (name || 'ไม่ระบุชื่อ') && 
+    d.year === year && 
+    d.month === month && 
+    d.day === day
+  )
+
+  const saveMutation = useMutation({
+    mutationFn: async () => {
+      if (!session) {
+        toast.error('กรุณาเข้าสู่ระบบเพื่อบันทึกข้อมูล')
+        return
+      }
+      return await saveBirthDateFn({
+        data: {
+          name: name || 'ไม่ระบุชื่อ',
+          year,
+          month,
+          day
+        }
+      })
+    },
+    onSuccess: () => {
+      toast.success('บันทึกข้อมูลเรียบร้อยแล้ว')
+      queryClient.invalidateQueries({ queryKey: ['saved-birth-dates'] })
+    },
+    onError: (error) => {
+      console.error('Save birth date error:', error)
+      toast.error('เกิดข้อผิดพลาดในการบันทึกข้อมูล')
+    }
+  })
+
   const lunarPhase = data.isWaxing ? 'ข้างขึ้น' : 'ข้างแรม'
   const isWedNight = data.isWednesdayNight
   const rawDayName = THAI_DAYS[data.dayOfWeek]
@@ -54,11 +109,6 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
   const animalYearLabel = data.animalYear ? (ANIMAL_YEARS[data.animalYear] ?? `ปีที่ ${data.animalYear}`) : '—'
 
   // Parse the solarDate string (e.g. "1996-09-09") to avoid timezone shifting with new Date()
-  const [year, month, day] = data.solarDate.split('-').map(Number)
-  const calendarDayOfWeek = new Date(year, month - 1, day).getDay()
-  const calendarDayName = THAI_DAYS[calendarDayOfWeek]
-  const isAdjusted = data.dayOfWeek !== calendarDayOfWeek
-  const isAnimalShifted = data.isAnimalYearShifted
   const solarAnimalYearLabel = data.solarAnimalYear ? (ANIMAL_YEARS[data.solarAnimalYear] ?? `ปีที่ ${data.solarAnimalYear}`) : '—'
 
   const solarDisplayTH = `${day} ${new Date(year, month - 1, day).toLocaleDateString('th-TH', { month: 'long' })} ${year + 543}`
@@ -88,10 +138,45 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
     <TooltipProvider>
       <Card className="w-full max-w-4xl">
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>พื้นดวงชะตา</CardTitle>
-          <Badge>
-            {sex === 'M' ? 'ชาย' : 'หญิง'}
-          </Badge>
+          <CardTitle className='flex gap-1 items-center'>
+            <span>
+              พื้นดวงชะตา
+            </span>
+            <Badge>
+              {sex === 'M' ? 'ชาย' : 'หญิง'}
+            </Badge>
+          </CardTitle>
+          <CardAction>
+            {session ? (
+              <Button 
+                variant={isAlreadySaved ? 'outline' : 'secondary'}
+                onClick={() => !isAlreadySaved && saveMutation.mutate()}
+                disabled={saveMutation.isPending || isAlreadySaved}
+              >
+                {saveMutation.isPending ? (
+                  <RiLoader4Line className="animate-spin" />
+                ) : isAlreadySaved ? (
+                  <RiCheckLine className="text-green-500" />
+                ) : (
+                  <RiSaveLine />
+                )}
+                {isAlreadySaved ? 'บันทึกแล้ว' : 'บันทึกวันเดือนปีเกิด'}
+              </Button>
+            ) : (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="cursor-not-allowed">
+                    <Button variant='secondary' disabled className="pointer-events-none opacity-50">
+                      <RiSaveLine />บันทึกวันเดือนปีเกิด
+                    </Button>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>กรุณาเข้าสู่ระบบเพื่อบันทึกข้อมูล</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
+          </CardAction>
         </CardHeader>
         <CardContent>
           <div className="space-y-6">

@@ -29,6 +29,7 @@ export const star = pgTable("star", {
   type: starTypeEnum().notNull(),
   power: smallint(),
   peoples: textArray(),
+  bodyTypes: textArray(),
   organs: textArray(),
   sex: sexEnum().default('X'),
   races: textArray(),

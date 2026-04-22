@@ -44,6 +44,11 @@ export function UserButton() {
               จัดการ API Keys
             </Link>
           </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/date-of-birth" className="cursor-pointer">
+              จัดการวันเดือนปีเกิด
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem
             className="cursor-pointer text-red-500 focus:text-red-500 focus:bg-red-500/10"
             onClick={async () => {
