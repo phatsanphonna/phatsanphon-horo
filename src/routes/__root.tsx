@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { queryClient } from "@/lib/tanstack-query-client"
+import { Analytics } from "@vercel/analytics/next"
 
 NProgress.configure({ showSpinner: false })
 
@@ -142,6 +143,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Toaster richColors position="top-center" />
 
         <RouterProgress />
+        <Analytics />
         <Scripts />
       </body>
     </html>
