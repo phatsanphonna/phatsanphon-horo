@@ -39,6 +39,11 @@ export function UserButton() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link to="/api-keys" className="cursor-pointer">
+              จัดการ API Keys
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem
             className="cursor-pointer text-red-500 focus:text-red-500 focus:bg-red-500/10"
             onClick={async () => {

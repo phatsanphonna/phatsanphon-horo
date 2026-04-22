@@ -1,7 +1,7 @@
 import { getThaiLunarDate } from "@/lib/lunar-calc"
 import { createFileRoute } from "@tanstack/react-router"
 import SunCalc from "suncalc"
-import { withApiKey } from "@/lib/api-auth"
+import { withApiKey } from "@/lib/middlewares/api-auth"
 
 const BANGKOK_LAT = 13.752555
 const BANGKOK_LONG = 100.494066

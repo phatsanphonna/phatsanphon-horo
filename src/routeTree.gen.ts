@@ -21,6 +21,7 @@ import { Route as DocsLunarApiRouteImport } from './routes/docs/lunar-api'
 import { Route as DocsAuthenticationRouteImport } from './routes/docs/authentication'
 import { Route as ApiLunarDateRouteImport } from './routes/api/lunar-date'
 import { Route as ProtectedMeRouteImport } from './routes/_protected/me'
+import { Route as ProtectedApiKeysRouteImport } from './routes/_protected/api-keys'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const SigninRoute = SigninRouteImport.update({
@@ -82,6 +83,11 @@ const ProtectedMeRoute = ProtectedMeRouteImport.update({
   path: '/me',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedApiKeysRoute = ProtectedApiKeysRouteImport.update({
+  id: '/api-keys',
+  path: '/api-keys',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
+  '/api-keys': typeof ProtectedApiKeysRoute
   '/me': typeof ProtectedMeRoute
   '/api/lunar-date': typeof ApiLunarDateRoute
   '/docs/authentication': typeof DocsAuthenticationRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
+  '/api-keys': typeof ProtectedApiKeysRoute
   '/me': typeof ProtectedMeRoute
   '/api/lunar-date': typeof ApiLunarDateRoute
   '/docs/authentication': typeof DocsAuthenticationRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/_protected': typeof ProtectedRouteWithChildren
   '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
+  '/_protected/api-keys': typeof ProtectedApiKeysRoute
   '/_protected/me': typeof ProtectedMeRoute
   '/api/lunar-date': typeof ApiLunarDateRoute
   '/docs/authentication': typeof DocsAuthenticationRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/docs'
     | '/signin'
+    | '/api-keys'
     | '/me'
     | '/api/lunar-date'
     | '/docs/authentication'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/signin'
+    | '/api-keys'
     | '/me'
     | '/api/lunar-date'
     | '/docs/authentication'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/_protected'
     | '/docs'
     | '/signin'
+    | '/_protected/api-keys'
     | '/_protected/me'
     | '/api/lunar-date'
     | '/docs/authentication'
@@ -273,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedMeRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/api-keys': {
+      id: '/_protected/api-keys'
+      path: '/api-keys'
+      fullPath: '/api-keys'
+      preLoaderRoute: typeof ProtectedApiKeysRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -284,10 +303,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface ProtectedRouteChildren {
+  ProtectedApiKeysRoute: typeof ProtectedApiKeysRoute
   ProtectedMeRoute: typeof ProtectedMeRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedApiKeysRoute: ProtectedApiKeysRoute,
   ProtectedMeRoute: ProtectedMeRoute,
 }
 
