@@ -9,12 +9,14 @@ import {
   RiCompass3Fill,
 } from "@remixicon/react"
 import { getDailyOmens } from "@/lib/daily-omens"
-import { useMemo } from "react"
 
-export const Route = createFileRoute("/")({ component: App })
+export const Route = createFileRoute("/")({ 
+  loader: () => getDailyOmens(),
+  component: App
+})
 
 function App() {
-  const omens = useMemo(() => getDailyOmens(), [])
+  const omens = Route.useLoaderData()
 
   return (
     <div className="min-h-screen flex flex-col items-center py-12 md:py-24 px-6 bg-background">
