@@ -9,7 +9,9 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "../ui/navigation-menu"
+import { UserButton } from "./UserButton";
 
 const navLinks = [
   {
@@ -20,13 +22,14 @@ const navLinks = [
     ]
   },
   {
-    label: "บล็อก",
-    external: true,
-    to: "https://phatsanphon.com/blog"
-  },
+    label: "เอกสาร",
+    to: "/docs",
+    external: false
+  }
 ];
 
 const Navbar: FC = () => {
+
   return (
     <nav className="h-16 md:h-20 sticky top-0 bg-background/80 backdrop-blur-md z-50 border-b border-border/40">
       <div className="flex justify-between items-center container max-w-6xl mx-auto h-full px-4">
@@ -60,42 +63,47 @@ const Navbar: FC = () => {
           {/* Desktop Navigation */}
           <NavigationMenu>
             <NavigationMenuList className="gap-1">
-              {navLinks.map((link, index) => link.external ? (
+              {navLinks.map((link, index) => (
                 <NavigationMenuItem tabIndex={index} key={index}>
-                  <NavigationMenuLink asChild>
-                    <a href={link.to} target="_blank">
-                      {link.label} <RiExternalLinkLine />
-                    </a>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ) : (
-                <NavigationMenuItem tabIndex={index} key={index}>
-                  <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
-                  {link.subpage && (
-                    <NavigationMenuContent>
-                      <ul className="grid w-[150px] gap-1">
-                        {link.subpage.map((subpage) => (
-                          <li key={subpage.to}>
-                            <NavigationMenuLink asChild>
-                              <Link
-                                to={subpage.to}
-                                className="block w-full"
-                              >
-                                {subpage.label}
-                              </Link>
-                            </NavigationMenuLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </NavigationMenuContent>
+                  {link.external ? (
+                    <NavigationMenuLink asChild>
+                      <a href={link.to} target="_blank" className={navigationMenuTriggerStyle()}>
+                        {link.label} <RiExternalLinkLine className="ml-1 size-4" />
+                      </a>
+                    </NavigationMenuLink>
+                  ) : link.subpage ? (
+                    <>
+                      <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="grid w-[150px] gap-1">
+                          {link.subpage.map((subpage) => (
+                            <li key={subpage.to}>
+                              <NavigationMenuLink asChild>
+                                <Link to={subpage.to} className="block w-full">
+                                  {subpage.label}
+                                </Link>
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </NavigationMenuContent>
+                    </>
+                  ) : (
+                    <NavigationMenuLink asChild>
+                      <Link to={link.to!} className={navigationMenuTriggerStyle()}>
+                        {link.label}
+                      </Link>
+                    </NavigationMenuLink>
                   )}
                 </NavigationMenuItem>
               ))}
 
             </NavigationMenuList>
           </NavigationMenu>
-
+          
           <ToggleTheme />
+
+          <UserButton />
         </div>
       </div>
     </nav>

@@ -1,4 +1,4 @@
-import { getThaiLunarDate, getYearProperties } from "./lunar-calc"
+import { getThaiLunarDate, getYearProperties } from "../lunar-calc"
 
 const testDates = [
   {

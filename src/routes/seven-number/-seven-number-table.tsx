@@ -86,10 +86,10 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
               {combined.map((row, rowIndex) => {
                 const isPredictiveRow = rowIndex === 3
                 const isSummaryRow = rowIndex >= 7
-                
+
                 return (
-                  <tr 
-                    key={rowIndex} 
+                  <tr
+                    key={rowIndex}
                     className={cn(
                       "transition-colors hover:bg-muted/50",
                       isSummaryRow && "bg-muted/30"
@@ -102,7 +102,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
                       <td
                         key={colIndex}
                         className={cn(
-                          'p-1.5 md:p-2 text-center align-middle relative group', 
+                          'p-1.5 md:p-2 text-center align-middle relative group',
                           fillBorder(rowIndex, colIndex)
                         )}
                       >

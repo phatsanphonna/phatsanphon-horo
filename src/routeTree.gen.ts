@@ -10,16 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TarotIndexRouteImport } from './routes/tarot/index'
 import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsUsageQuotaRouteImport } from './routes/docs/usage-quota'
+import { Route as DocsLunarApiRouteImport } from './routes/docs/lunar-api'
+import { Route as DocsAuthenticationRouteImport } from './routes/docs/authentication'
+import { Route as ApiLunarDateRouteImport } from './routes/api/lunar-date'
 import { Route as ProtectedMeRouteImport } from './routes/_protected/me'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedRoute = ProtectedRouteImport.update({
@@ -41,6 +52,31 @@ const SevenNumberIndexRoute = SevenNumberIndexRouteImport.update({
   path: '/seven-number/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsUsageQuotaRoute = DocsUsageQuotaRouteImport.update({
+  id: '/usage-quota',
+  path: '/usage-quota',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsLunarApiRoute = DocsLunarApiRouteImport.update({
+  id: '/lunar-api',
+  path: '/lunar-api',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAuthenticationRoute = DocsAuthenticationRouteImport.update({
+  id: '/authentication',
+  path: '/authentication',
+  getParentRoute: () => DocsRoute,
+} as any)
+const ApiLunarDateRoute = ApiLunarDateRouteImport.update({
+  id: '/api/lunar-date',
+  path: '/api/lunar-date',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProtectedMeRoute = ProtectedMeRouteImport.update({
   id: '/me',
   path: '/me',
@@ -54,8 +90,14 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
   '/me': typeof ProtectedMeRoute
+  '/api/lunar-date': typeof ApiLunarDateRoute
+  '/docs/authentication': typeof DocsAuthenticationRoute
+  '/docs/lunar-api': typeof DocsLunarApiRoute
+  '/docs/usage-quota': typeof DocsUsageQuotaRoute
+  '/docs/': typeof DocsIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
   '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -64,6 +106,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
   '/me': typeof ProtectedMeRoute
+  '/api/lunar-date': typeof ApiLunarDateRoute
+  '/docs/authentication': typeof DocsAuthenticationRoute
+  '/docs/lunar-api': typeof DocsLunarApiRoute
+  '/docs/usage-quota': typeof DocsUsageQuotaRoute
+  '/docs': typeof DocsIndexRoute
   '/seven-number': typeof SevenNumberIndexRoute
   '/tarot': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -72,8 +119,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_protected': typeof ProtectedRouteWithChildren
+  '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
   '/_protected/me': typeof ProtectedMeRoute
+  '/api/lunar-date': typeof ApiLunarDateRoute
+  '/docs/authentication': typeof DocsAuthenticationRoute
+  '/docs/lunar-api': typeof DocsLunarApiRoute
+  '/docs/usage-quota': typeof DocsUsageQuotaRoute
+  '/docs/': typeof DocsIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
   '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -82,19 +135,42 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/docs'
     | '/signin'
     | '/me'
+    | '/api/lunar-date'
+    | '/docs/authentication'
+    | '/docs/lunar-api'
+    | '/docs/usage-quota'
+    | '/docs/'
     | '/seven-number/'
     | '/tarot/'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/me' | '/seven-number' | '/tarot' | '/api/auth/$'
+  to:
+    | '/'
+    | '/signin'
+    | '/me'
+    | '/api/lunar-date'
+    | '/docs/authentication'
+    | '/docs/lunar-api'
+    | '/docs/usage-quota'
+    | '/docs'
+    | '/seven-number'
+    | '/tarot'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
     | '/_protected'
+    | '/docs'
     | '/signin'
     | '/_protected/me'
+    | '/api/lunar-date'
+    | '/docs/authentication'
+    | '/docs/lunar-api'
+    | '/docs/usage-quota'
+    | '/docs/'
     | '/seven-number/'
     | '/tarot/'
     | '/api/auth/$'
@@ -103,7 +179,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProtectedRoute: typeof ProtectedRouteWithChildren
+  DocsRoute: typeof DocsRouteWithChildren
   SigninRoute: typeof SigninRoute
+  ApiLunarDateRoute: typeof ApiLunarDateRoute
   SevenNumberIndexRoute: typeof SevenNumberIndexRoute
   TarotIndexRoute: typeof TarotIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -116,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected': {
@@ -144,6 +229,41 @@ declare module '@tanstack/react-router' {
       path: '/seven-number'
       fullPath: '/seven-number/'
       preLoaderRoute: typeof SevenNumberIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/usage-quota': {
+      id: '/docs/usage-quota'
+      path: '/usage-quota'
+      fullPath: '/docs/usage-quota'
+      preLoaderRoute: typeof DocsUsageQuotaRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/lunar-api': {
+      id: '/docs/lunar-api'
+      path: '/lunar-api'
+      fullPath: '/docs/lunar-api'
+      preLoaderRoute: typeof DocsLunarApiRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/authentication': {
+      id: '/docs/authentication'
+      path: '/authentication'
+      fullPath: '/docs/authentication'
+      preLoaderRoute: typeof DocsAuthenticationRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/api/lunar-date': {
+      id: '/api/lunar-date'
+      path: '/api/lunar-date'
+      fullPath: '/api/lunar-date'
+      preLoaderRoute: typeof ApiLunarDateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected/me': {
@@ -175,10 +295,28 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
   ProtectedRouteChildren,
 )
 
+interface DocsRouteChildren {
+  DocsAuthenticationRoute: typeof DocsAuthenticationRoute
+  DocsLunarApiRoute: typeof DocsLunarApiRoute
+  DocsUsageQuotaRoute: typeof DocsUsageQuotaRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+}
+
+const DocsRouteChildren: DocsRouteChildren = {
+  DocsAuthenticationRoute: DocsAuthenticationRoute,
+  DocsLunarApiRoute: DocsLunarApiRoute,
+  DocsUsageQuotaRoute: DocsUsageQuotaRoute,
+  DocsIndexRoute: DocsIndexRoute,
+}
+
+const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProtectedRoute: ProtectedRouteWithChildren,
+  DocsRoute: DocsRouteWithChildren,
   SigninRoute: SigninRoute,
+  ApiLunarDateRoute: ApiLunarDateRoute,
   SevenNumberIndexRoute: SevenNumberIndexRoute,
   TarotIndexRoute: TarotIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
