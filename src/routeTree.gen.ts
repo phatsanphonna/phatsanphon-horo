@@ -15,6 +15,7 @@ import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TarotIndexRouteImport } from './routes/tarot/index'
 import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
+import { Route as RelationshipCompatibilityIndexRouteImport } from './routes/relationship-compatibility/index'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsUsageQuotaRouteImport } from './routes/docs/usage-quota'
 import { Route as DocsLunarApiRouteImport } from './routes/docs/lunar-api'
@@ -53,6 +54,12 @@ const SevenNumberIndexRoute = SevenNumberIndexRouteImport.update({
   path: '/seven-number/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RelationshipCompatibilityIndexRoute =
+  RelationshipCompatibilityIndexRouteImport.update({
+    id: '/relationship-compatibility/',
+    path: '/relationship-compatibility/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -105,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/docs/lunar-api': typeof DocsLunarApiRoute
   '/docs/usage-quota': typeof DocsUsageQuotaRoute
   '/docs/': typeof DocsIndexRoute
+  '/relationship-compatibility/': typeof RelationshipCompatibilityIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
   '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -119,6 +127,7 @@ export interface FileRoutesByTo {
   '/docs/lunar-api': typeof DocsLunarApiRoute
   '/docs/usage-quota': typeof DocsUsageQuotaRoute
   '/docs': typeof DocsIndexRoute
+  '/relationship-compatibility': typeof RelationshipCompatibilityIndexRoute
   '/seven-number': typeof SevenNumberIndexRoute
   '/tarot': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -136,6 +145,7 @@ export interface FileRoutesById {
   '/docs/lunar-api': typeof DocsLunarApiRoute
   '/docs/usage-quota': typeof DocsUsageQuotaRoute
   '/docs/': typeof DocsIndexRoute
+  '/relationship-compatibility/': typeof RelationshipCompatibilityIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
   '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/docs/lunar-api'
     | '/docs/usage-quota'
     | '/docs/'
+    | '/relationship-compatibility/'
     | '/seven-number/'
     | '/tarot/'
     | '/api/auth/$'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/docs/lunar-api'
     | '/docs/usage-quota'
     | '/docs'
+    | '/relationship-compatibility'
     | '/seven-number'
     | '/tarot'
     | '/api/auth/$'
@@ -183,6 +195,7 @@ export interface FileRouteTypes {
     | '/docs/lunar-api'
     | '/docs/usage-quota'
     | '/docs/'
+    | '/relationship-compatibility/'
     | '/seven-number/'
     | '/tarot/'
     | '/api/auth/$'
@@ -194,6 +207,7 @@ export interface RootRouteChildren {
   DocsRoute: typeof DocsRouteWithChildren
   SigninRoute: typeof SigninRoute
   ApiLunarDateRoute: typeof ApiLunarDateRoute
+  RelationshipCompatibilityIndexRoute: typeof RelationshipCompatibilityIndexRoute
   SevenNumberIndexRoute: typeof SevenNumberIndexRoute
   TarotIndexRoute: typeof TarotIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -241,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/seven-number'
       fullPath: '/seven-number/'
       preLoaderRoute: typeof SevenNumberIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relationship-compatibility/': {
+      id: '/relationship-compatibility/'
+      path: '/relationship-compatibility'
+      fullPath: '/relationship-compatibility/'
+      preLoaderRoute: typeof RelationshipCompatibilityIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/': {
@@ -338,6 +359,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsRoute: DocsRouteWithChildren,
   SigninRoute: SigninRoute,
   ApiLunarDateRoute: ApiLunarDateRoute,
+  RelationshipCompatibilityIndexRoute: RelationshipCompatibilityIndexRoute,
   SevenNumberIndexRoute: SevenNumberIndexRoute,
   TarotIndexRoute: TarotIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

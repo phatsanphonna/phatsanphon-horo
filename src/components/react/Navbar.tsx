@@ -28,6 +28,7 @@ const navLinks = [
     subpage: [
       { to: "/tarot", label: "ไพ่ยิปซี" },
       { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" },
+      { to: "/relationship-compatibility", label: "ดวงสมพงษ์" },
     ]
   },
   {

@@ -1,80 +1,113 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { RiMagicLine, RiNumbersLine, RiArrowRightLine, RiSparklingFill } from "@remixicon/react"
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { 
+  RiMagicLine, 
+  RiNumbersLine, 
+  RiArrowRightLine, 
+  RiMoonClearFill,
+  RiPaletteFill,
+  RiCompass3Fill,
+} from "@remixicon/react"
+import { getDailyOmens } from "@/lib/daily-omens"
+import { useMemo } from "react"
 
 export const Route = createFileRoute("/")({ component: App })
 
 function App() {
+  const omens = useMemo(() => getDailyOmens(), [])
+
   return (
-    <div className="flex flex-col gap-16 py-8 md:py-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Hero Section */}
-      <section className="flex flex-col items-center text-center gap-6 max-w-3xl mx-auto px-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-2 border border-primary/20">
-          <RiSparklingFill className="w-4 h-4" />
-          <span>Next-Gen Astrology Platform</span>
+    <div className="min-h-screen flex flex-col items-center py-12 md:py-24 px-6 bg-background">
+      
+      {/* 1. Minimal Hero: Information as Art */}
+      <section className="w-full max-w-4xl flex flex-col items-center text-center gap-12">
+        <div className="flex flex-col items-center gap-4">
+          <div className="text-xs tracking-[0.4em] uppercase text-muted-foreground font-medium">
+            กาลโยคประจำวัน
+          </div>
+          <h1 className="text-5xl md:text-7xl font-light tracking-tight">
+            วัน{omens.dayName}
+          </h1>
+          <div className="h-px w-12 bg-primary/30" />
         </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-          Astrology as a <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-teal-400">Service</span>
-        </h1>
-        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed markdown-font">
-          ปลดล็อกคำทำนายที่แม่นยำด้วยเทคโนโลยีโหราศาสตร์ระดับพรีเมียม 
-          ทันสมัย ใช้งานง่าย และรักษาความเป็นส่วนตัวของคุณ 100%
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
-          <Button size="lg" asChild className="rounded-full px-8">
-            <Link to="/seven-number">เริ่มต้นใช้งานฟรี</Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild className="rounded-full px-8">
-            <a href="https://phatsanphon.com/blog" target="_blank">บล็อก</a>
-          </Button>
+
+        {/* 2. Simplified Daily Omen: Clean Status Bar */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 py-4 px-8 rounded-full border border-border/40 bg-card/30 backdrop-blur-sm text-sm font-medium">
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <RiMoonClearFill className="w-4 h-4 text-blue-400" />
+            {omens.lunarPhase}
+          </div>
+          <div className="w-px h-4 bg-border/60" />
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <RiCompass3Fill className="w-4 h-4 text-emerald-500" />
+            ทิศ{omens.directionAuspicious}
+          </div>
+          <div className="w-px h-4 bg-border/60" />
+          <div className="flex items-center gap-2">
+            <RiPaletteFill className="w-4 h-4 text-[var(--gold)]" />
+            <span className="text-muted-foreground">สีมงคล:</span>
+            <span className="text-foreground">{omens.colorAuspicious.join(", ")}</span>
+          </div>
+          {omens.isWanPhra && (
+            <>
+              <div className="w-px h-4 bg-border/60" />
+              <div className="text-orange-500 font-bold">วันพระ</div>
+            </>
+          )}
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="container max-w-5xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Tarot Card */}
-          <Link to="/tarot" className="group">
-            <Card className="h-full transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 border-border/50">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                  <RiMagicLine className="w-6 h-6" />
-                </div>
-                <CardTitle className="text-2xl">ไพ่ยิปซี</CardTitle>
-                <CardDescription className="text-base">
-                  สำรวจจิตใต้สำนึกผ่านสัญลักษณ์สากล รับฟังคำทำนายที่เป็นเข็มทิศให้กับชีวิตคุณ
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <span className="inline-flex items-center text-sm font-medium text-primary gap-1 group-hover:gap-2 transition-all">
-                  เริ่มทำนาย <RiArrowRightLine className="w-4 h-4" />
-                </span>
-              </CardContent>
-            </Card>
-          </Link>
+      {/* 3. The Path: Simple Cards with Zero Noise */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mt-20">
+        <Link to="/seven-number" className="group">
+          <Card className="h-full border-border/40 bg-transparent hover:bg-card/50 transition-colors duration-300 shadow-none hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/5">
+            <CardHeader className="p-10">
+              <div className="mb-6 opacity-40 group-hover:opacity-100 transition-opacity">
+                <RiNumbersLine className="w-8 h-8 text-primary" />
+              </div>
+              <CardTitle className="text-2xl font-medium mb-3">เลขเจ็ดตัวเก้าฐาน</CardTitle>
+              <CardDescription className="text-base leading-relaxed">
+                วิเคราะห์กราฟชีวิตและพื้นดวงชะตาไทยโบราณ
+              </CardDescription>
+              <div className="pt-6 flex items-center text-sm font-semibold text-primary/0 group-hover:text-primary transition-all">
+                เริ่มต้นคำนวณ <RiArrowRightLine className="ml-2 w-4 h-4" />
+              </div>
+            </CardHeader>
+          </Card>
+        </Link>
 
-          {/* Seven Number Card */}
-          <Link to="/seven-number" className="group">
-            <Card className="h-full transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 border-border/50">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                  <RiNumbersLine className="w-6 h-6" />
-                </div>
-                <CardTitle className="text-2xl">เลขเจ็ดตัวเก้าฐาน</CardTitle>
-                <CardDescription className="text-base">
-                  คำนวณฐานดวงชะตาแบบไทยโบราณที่แม่นยำ วิเคราะห์กราฟชีวิตเพื่อการวางแผนที่ดียิ่งขึ้น
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <span className="inline-flex items-center text-sm font-medium text-primary gap-1 group-hover:gap-2 transition-all">
-                  เริ่มคำนวณ <RiArrowRightLine className="w-4 h-4" />
-                </span>
-              </CardContent>
-            </Card>
-          </Link>
-        </div>
+        <Link to="/tarot" className="group">
+          <Card className="h-full border-border/40 bg-transparent hover:bg-card/50 transition-colors duration-300 shadow-none hover:border-[var(--gold)]/50 group-hover:shadow-lg group-hover:shadow-[var(--gold)]/5">
+            <CardHeader className="p-10">
+              <div className="mb-6 opacity-40 group-hover:opacity-100 transition-opacity">
+                <RiMagicLine className="w-8 h-8 text-[var(--gold)]" />
+              </div>
+              <CardTitle className="text-2xl font-medium mb-3">ไพ่ยิปซีสากล</CardTitle>
+              <CardDescription className="text-base leading-relaxed">
+                สำรวจคำชี้แนะผ่านสัญลักษณ์ไพ่ทาโรต์
+              </CardDescription>
+              <div className="pt-6 flex items-center text-sm font-semibold text-[var(--gold)]/0 group-hover:text-[var(--gold)] transition-all">
+                สุ่มเลือกไพ่ <RiArrowRightLine className="ml-2 w-4 h-4" />
+              </div>
+            </CardHeader>
+          </Card>
+        </Link>
       </section>
+
+      {/* 4. Minimal Footer / CTA */}
+      <footer className="mt-auto pt-24 pb-12 flex flex-col items-center gap-8 text-center">
+        <div className="flex items-center gap-6">
+          <Link to="/docs" className="text-xs tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase">
+            Developer API
+          </Link>
+          <div className="w-1 h-1 rounded-full bg-border" />
+          <a href="https://phatsanphon.com/blog" className="text-xs tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase">
+            Articles
+          </a>
+        </div>
+      </footer>
+
     </div>
   )
 }
