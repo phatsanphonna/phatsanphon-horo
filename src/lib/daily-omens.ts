@@ -51,10 +51,15 @@ const DIRECTION_MAP: Record<number, string> = {
   6: "ตะวันตกเฉียงใต้",
 }
 
-export function getDailyOmens(date: Date = new Date()): DailyOmen {
+export function getDailyOmens(inputDate: Date = new Date()): DailyOmen {
+  // Always use ICT (UTC+7) for consistency between server and client
+  const ICT_OFFSET = 7 * 60 * 60 * 1000
+  const utcTime = inputDate.getTime() + (inputDate.getTimezoneOffset() * 60 * 1000)
+  const date = new Date(utcTime + ICT_OFFSET)
+
   const dow = date.getDay()
   const hour = date.getHours()
-  
+
   // Handle Wednesday Night (Rahu) transition at 18:00 if needed
   let activeDow = dow
   let dayName = DAYS_TH[dow]
