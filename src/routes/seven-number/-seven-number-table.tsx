@@ -152,7 +152,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
               <span className="sr-only">Zoom chart</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-[95vw] w-full md:max-w-4xl p-6">
+          <DialogContent className="max-w-[95vw] w-full md:max-w-6xl p-6">
             <DialogHeader>
               <DialogTitle className="text-xl">ตารางเลขเจ็ดตัวเก้าฐาน</DialogTitle>
             </DialogHeader>

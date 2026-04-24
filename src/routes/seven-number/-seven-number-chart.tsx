@@ -136,7 +136,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
 
   return (
     <TooltipProvider>
-      <Card className="w-full max-w-4xl">
+      <Card className="w-full max-w-6xl">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className='flex gap-1 items-center'>
             <span>
@@ -156,7 +156,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
                 {saveMutation.isPending ? (
                   <RiLoader4Line className="animate-spin" />
                 ) : isAlreadySaved ? (
-                  <RiCheckLine className="text-green-500" />
+                  <RiCheckLine />
                 ) : (
                   <RiSaveLine />
                 )}
