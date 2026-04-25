@@ -11,7 +11,7 @@ import { toast } from 'sonner'
 import { Spinner } from '@/components/ui/spinner'
 import { RiArrowLeftLine } from '@remixicon/react'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useEffect, useCallback } from 'react'
+import { useEffect } from 'react'
 import { BirthDataForm, BirthDataFormSkeleton } from '@/components/react/BirthDataForm'
 import SevenNumberPrediction from './-seven-number-prediction'
 import { RiLoader5Line, RiCheckLine } from '@remixicon/react'
@@ -219,7 +219,7 @@ function RouteComponent() {
             name={form.state.values.name}
             sex={form.state.values.sex}
           />
-          <SevenNumberPrediction />
+          <SevenNumberPrediction matrix={calendarData.matrix || []} />
         </>
       )}
     </div>
