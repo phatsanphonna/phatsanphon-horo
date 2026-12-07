@@ -161,7 +161,7 @@ function RouteComponent() {
                             {loadingStep === 1 ? (
                               <RiLoader5Line className="size-5 text-primary animate-spin" />
                             ) : (
-                              <RiCheckLine className="size-5 text-teal-500 font-bold" />
+                              <RiCheckLine className="size-5 text-primary font-bold" />
                             )}
                             <span className={cn(
                               "text-sm",
@@ -177,7 +177,7 @@ function RouteComponent() {
                             ) : loadingStep === 2 ? (
                               <RiLoader5Line className="size-5 text-primary animate-spin" />
                             ) : (
-                              <RiCheckLine className="size-5 text-teal-500 font-bold" />
+                              <RiCheckLine className="size-5 text-primary font-bold" />
                             )}
                             <span className={cn(
                               "text-sm transition-all duration-300",

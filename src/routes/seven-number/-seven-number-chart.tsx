@@ -183,7 +183,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
             {/* Name */}
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground uppercase tracking-wider">เจ้าชะตา</span>
-              <span className="text-2xl font-bold text-primary dark:text-teal-400">{name || 'ไม่ระบุชื่อ'}</span>
+              <span className="text-2xl font-bold text-primary">{name || 'ไม่ระบุชื่อ'}</span>
             </div>
 
             {/* Section 1: Birth Details — Solar */}

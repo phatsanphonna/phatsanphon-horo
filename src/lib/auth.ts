@@ -11,9 +11,13 @@ export const auth = betterAuth({
     schema,
   }),
   socialProviders: {
-    github: {
-      clientId: process.env.GITHUB_CLIENT_ID!,
-      clientSecret: process.env.GITHUB_CLIENT_SECRET!,
+    line: {
+      clientId: process.env.LINE_LOGIN_CHANNEL_ID!,
+      clientSecret: process.env.LINE_LOGIN_CHANNEL_SECRET!,
+      // LINE rarely returns an email and Better Auth requires one, so don't ask and use a placeholder
+      disableDefaultScope: true,
+      scope: ["openid", "profile"],
+      mapProfileToUser: (profile) => ({ email: `${profile.sub}@line.invalid` }),
     },
   },
 })

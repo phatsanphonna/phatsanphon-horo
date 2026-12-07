@@ -108,10 +108,6 @@ function App() {
       {/* 4. Minimal Footer / CTA */}
       <footer className="mt-auto pt-24 pb-12 flex flex-col items-center gap-8 text-center">
         <div className="flex items-center gap-6">
-          <Link to="/docs" className="text-xs tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase">
-            Developer API
-          </Link>
-          <div className="w-1 h-1 rounded-full bg-border" />
           <a href="https://phatsanphon.com/blog" className="text-xs tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase">
             Articles
           </a>

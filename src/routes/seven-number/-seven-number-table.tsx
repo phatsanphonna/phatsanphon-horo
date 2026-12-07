@@ -115,7 +115,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
                       <span className={cn(
                         "font-bold tracking-tight",
                         isZoomed ? "text-lg md:text-2xl" : "text-sm md:text-lg",
-                        isPredictiveRow ? "text-primary dark:text-teal-400" : "text-foreground/90"
+                        isPredictiveRow ? "text-primary" : "text-foreground/90"
                       )}>
                         {cell.value}
                       </span>
@@ -123,7 +123,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
                         <span className={cn(
                           "leading-tight font-medium",
                           isZoomed ? "text-[10px] md:text-sm" : "text-[8px] md:text-[11px]",
-                          isPredictiveRow ? "text-primary/70 dark:text-teal-400/70" : "text-muted-foreground/80"
+                          isPredictiveRow ? "text-primary/70" : "text-muted-foreground/80"
                         )}>
                           {rowIndex === 3 ? (STAR_POWER[cell.value] ?? '') : cell.word}
                         </span>

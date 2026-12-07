@@ -1,13 +1,9 @@
 import { HeadContent, Link, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
-import { useEffect } from "react"
-import NProgress from "nprogress"
-import nprogressCss from "nprogress/nprogress.css?url"
 
 import appCss from "../styles.css?url"
 import Navbar from "@/components/react/Navbar"
-import { ThemeProvider } from "next-themes"
 import Footer from "@/components/react/Footer"
 import { buttonVariants } from "../components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
@@ -16,20 +12,12 @@ import { QueryClientProvider } from "@tanstack/react-query"
 import { queryClient } from "@/lib/tanstack-query-client"
 import { Analytics } from "@vercel/analytics/react"
 
-NProgress.configure({ showSpinner: false })
-
 function RouterProgress() {
-  const isLoading = useRouterState({ select: (s) => s.status === "pending" })
+  const isLoading = useRouterState({ select: (s) => s.isLoading })
 
-  useEffect(() => {
-    if (isLoading) {
-      NProgress.start()
-    } else {
-      NProgress.done()
-    }
-  }, [isLoading])
-
-  return null
+  return isLoading ? (
+    <div className="route-progress" role="progressbar" aria-label="กำลังโหลด" />
+  ) : null
 }
 
 export const Route = createRootRoute({
@@ -54,10 +42,6 @@ export const Route = createRootRoute({
       {
         rel: "stylesheet",
         href: appCss,
-      },
-      {
-        rel: "stylesheet",
-        href: nprogressCss,
       },
     ],
   }),
@@ -88,45 +72,23 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme');
-                  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
       </head>
       <body>
         <QueryClientProvider client={queryClient}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            disableTransitionOnChange
-          >
-            <TooltipProvider>
-              <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
-                <Navbar />
+          <TooltipProvider>
+            <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
+              <Navbar />
 
-                <main className="container mx-auto my-4 px-4 max-w-6xl">
-                  {children}
-                </main>
+              <main className="container mx-auto my-4 px-4 max-w-6xl">
+                {children}
+              </main>
 
-                <Footer />
-              </div>
-            </TooltipProvider>
-          </ThemeProvider>
+              <Footer />
+            </div>
+          </TooltipProvider>
 
           <TanStackDevtools
             config={{

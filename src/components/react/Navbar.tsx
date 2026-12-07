@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
-import ToggleTheme from "./ToggleTheme";
-import { RiExternalLinkLine, RiSparklingFill, RiMenuLine } from "@remixicon/react";
+import { RiSparklingFill, RiMenuLine } from "@remixicon/react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -9,7 +8,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "../ui/navigation-menu"
 import {
   Sheet,
@@ -30,11 +28,6 @@ const navLinks = [
       { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" },
       { to: "/relationship-compatibility", label: "ดวงสมพงษ์" },
     ]
-  },
-  {
-    label: "เอกสาร",
-    to: "/docs",
-    external: false
   }
 ];
 
@@ -49,10 +42,10 @@ const Navbar: FC = () => {
             href="https://phatsanphon.com"
             className="hidden relative select-none text-xl md:text-2xl font-bold tracking-tight group overflow-hidden md:flex flex-col h-[1.4em]"
           >
-            <span className="transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-teal-400">
+            <span className="transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-primary">
               Phatsanphon.
             </span>
-            <span className="absolute top-full transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-teal-400">
+            <span className="absolute top-full transition-transform duration-300 ease-in-out group-hover:-translate-y-full text-transparent bg-clip-text bg-linear-to-r from-foreground to-primary">
               ภัทร์สรรพ์พร.
             </span>
           </a>
@@ -61,12 +54,12 @@ const Navbar: FC = () => {
 
           <Link
             to="/"
-            className="group text-xl md:text-2xl markdown-font font-medium tracking-tight inline-flex items-center select-none transition-colors"
+            className="group text-xl md:text-2xl font-medium tracking-tight inline-flex items-center select-none transition-colors"
           >
-            <span className="transition-all duration-300 group-hover:text-primary dark:group-hover:text-teal-300">
+            <span className="transition-all duration-300 group-hover:text-primary">
               โหรา
             </span>
-            <RiSparklingFill className="ml-1 text-yellow-400 transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
+            <RiSparklingFill className="ml-1 text-primary transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
           </Link>
         </div>
 
@@ -79,14 +72,7 @@ const Navbar: FC = () => {
               <NavigationMenuList className="gap-1">
                 {navLinks.map((link, index) => (
                   <NavigationMenuItem tabIndex={index} key={index}>
-                    {link.external ? (
-                      <NavigationMenuLink asChild>
-                        <a href={link.to} target="_blank" className={navigationMenuTriggerStyle()}>
-                          {link.label} <RiExternalLinkLine className="ml-1 size-4" />
-                        </a>
-                      </NavigationMenuLink>
-                    ) : link.subpage ? (
-                      <>
+                                          <>
                         <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
                         <NavigationMenuContent>
                           <ul className="grid w-[150px] gap-1">
@@ -102,13 +88,6 @@ const Navbar: FC = () => {
                           </ul>
                         </NavigationMenuContent>
                       </>
-                    ) : (
-                      <NavigationMenuLink asChild>
-                        <Link to={link.to!} className={navigationMenuTriggerStyle()}>
-                          {link.label}
-                        </Link>
-                      </NavigationMenuLink>
-                    )}
                   </NavigationMenuItem>
                 ))}
               </NavigationMenuList>
@@ -116,7 +95,6 @@ const Navbar: FC = () => {
           </div>
 
           {/* Action Buttons */}
-          <ToggleTheme />
           <UserButton />
 
           {/* Mobile Menu (Sheet) */}
@@ -135,8 +113,7 @@ const Navbar: FC = () => {
                 <div className="flex flex-col gap-6 px-6 pb-6 overflow-y-auto">
                   {navLinks.map((link, index) => (
                     <div key={index} className="flex flex-col gap-2">
-                      {link.subpage ? (
-                        <>
+                                              <>
                           <h4 className="font-semibold text-base">{link.label}</h4>
                           <div className="flex flex-col gap-2 pl-4 border-l-2 border-muted">
                             {link.subpage.map((subpage) => (
@@ -151,26 +128,6 @@ const Navbar: FC = () => {
                             ))}
                           </div>
                         </>
-                      ) : link.external ? (
-                        <SheetClose asChild>
-                          <a
-                            href={link.to}
-                            target="_blank"
-                            className="font-semibold text-base flex items-center hover:text-primary transition-colors"
-                          >
-                            {link.label} <RiExternalLinkLine className="ml-1 size-4" />
-                          </a>
-                        </SheetClose>
-                      ) : (
-                        <SheetClose asChild>
-                          <Link
-                            to={link.to!}
-                            className="font-semibold text-base hover:text-primary transition-colors"
-                          >
-                            {link.label}
-                          </Link>
-                        </SheetClose>
-                      )}
                     </div>
                   ))}
                 </div>

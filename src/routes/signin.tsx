@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/spinner'
 import { authClient } from '@/lib/auth-client'
-import { RiGithubFill, RiGoogleFill, RiSparklingFill } from '@remixicon/react'
+import { RiLineFill, RiSparklingFill } from '@remixicon/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
@@ -31,7 +31,7 @@ function RouteComponent() {
             href="https://phatsanphon.com"
             className="select-none text-xl md:text-2xl font-bold tracking-tight"
           >
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-foreground to-teal-400">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-foreground to-primary">
               Phatsanphon.
             </span>
           </a>
@@ -40,12 +40,12 @@ function RouteComponent() {
 
           <Link
             to="/"
-            className="group text-xl md:text-2xl markdown-font font-medium tracking-tight inline-flex items-center select-none transition-colors"
+            className="group text-xl md:text-2xl font-medium tracking-tight inline-flex items-center select-none transition-colors"
           >
-            <span className="transition-all duration-300 group-hover:text-primary dark:group-hover:text-teal-300">
+            <span className="transition-all duration-300 group-hover:text-primary">
               โหรา
             </span>
-            <RiSparklingFill className="ml-1 text-yellow-400 transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
+            <RiSparklingFill className="ml-1 text-primary transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
           </Link>
         </div>
 
@@ -53,18 +53,14 @@ function RouteComponent() {
           <CardHeader>
             <CardTitle>เข้าสู่ระบบ</CardTitle>
             <CardDescription>
-              เลือกช่องทางการเข้าสู่ระบบเพื่อใช้งานฟีเจอร์ต่างๆ
+              เข้าสู่ระบบด้วย LINE เพื่อใช้งานฟีเจอร์ต่างๆ
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col gap-4">
-              <Button variant="outline" onClick={() => signIn('google')} disabled={loadingProvider === 'google' || true}>
-                {loadingProvider === 'google' ? <Spinner /> : <RiGoogleFill />}
-                ดำเนินการต่อด้วย Google
-              </Button>
-              <Button variant="outline" onClick={() => signIn('github')} disabled={loadingProvider === 'github'}>
-                {loadingProvider === 'github' ? <Spinner /> : <RiGithubFill />}
-                ดำเนินการต่อด้วย GitHub
+              <Button variant="outline" onClick={() => signIn('line')} disabled={loadingProvider === 'line'}>
+                {loadingProvider === 'line' ? <Spinner /> : <RiLineFill />}
+                ดำเนินการต่อด้วย LINE
               </Button>
             </div>
           </CardContent>

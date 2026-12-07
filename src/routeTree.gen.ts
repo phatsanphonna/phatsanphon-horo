@@ -10,30 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
-import { Route as DocsRouteImport } from './routes/docs'
 import { Route as DateOfBirthRouteImport } from './routes/date-of-birth'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TarotIndexRouteImport } from './routes/tarot/index'
 import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
 import { Route as RelationshipCompatibilityIndexRouteImport } from './routes/relationship-compatibility/index'
-import { Route as DocsIndexRouteImport } from './routes/docs/index'
-import { Route as DocsUsageQuotaRouteImport } from './routes/docs/usage-quota'
-import { Route as DocsLunarApiRouteImport } from './routes/docs/lunar-api'
-import { Route as DocsAuthenticationRouteImport } from './routes/docs/authentication'
-import { Route as ApiLunarDateRouteImport } from './routes/api/lunar-date'
 import { Route as ProtectedMeRouteImport } from './routes/_protected/me'
-import { Route as ProtectedApiKeysRouteImport } from './routes/_protected/api-keys'
+import { Route as ApiLineWebhookRouteImport } from './routes/api/line/webhook'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DateOfBirthRoute = DateOfBirthRouteImport.update({
@@ -66,40 +55,15 @@ const RelationshipCompatibilityIndexRoute =
     path: '/relationship-compatibility/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsUsageQuotaRoute = DocsUsageQuotaRouteImport.update({
-  id: '/usage-quota',
-  path: '/usage-quota',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsLunarApiRoute = DocsLunarApiRouteImport.update({
-  id: '/lunar-api',
-  path: '/lunar-api',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsAuthenticationRoute = DocsAuthenticationRouteImport.update({
-  id: '/authentication',
-  path: '/authentication',
-  getParentRoute: () => DocsRoute,
-} as any)
-const ApiLunarDateRoute = ApiLunarDateRouteImport.update({
-  id: '/api/lunar-date',
-  path: '/api/lunar-date',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProtectedMeRoute = ProtectedMeRouteImport.update({
   id: '/me',
   path: '/me',
   getParentRoute: () => ProtectedRoute,
 } as any)
-const ProtectedApiKeysRoute = ProtectedApiKeysRouteImport.update({
-  id: '/api-keys',
-  path: '/api-keys',
-  getParentRoute: () => ProtectedRoute,
+const ApiLineWebhookRoute = ApiLineWebhookRouteImport.update({
+  id: '/api/line/webhook',
+  path: '/api/line/webhook',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -110,120 +74,85 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/date-of-birth': typeof DateOfBirthRoute
-  '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
-  '/api-keys': typeof ProtectedApiKeysRoute
   '/me': typeof ProtectedMeRoute
-  '/api/lunar-date': typeof ApiLunarDateRoute
-  '/docs/authentication': typeof DocsAuthenticationRoute
-  '/docs/lunar-api': typeof DocsLunarApiRoute
-  '/docs/usage-quota': typeof DocsUsageQuotaRoute
-  '/docs/': typeof DocsIndexRoute
   '/relationship-compatibility/': typeof RelationshipCompatibilityIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
   '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/line/webhook': typeof ApiLineWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/date-of-birth': typeof DateOfBirthRoute
   '/signin': typeof SigninRoute
-  '/api-keys': typeof ProtectedApiKeysRoute
   '/me': typeof ProtectedMeRoute
-  '/api/lunar-date': typeof ApiLunarDateRoute
-  '/docs/authentication': typeof DocsAuthenticationRoute
-  '/docs/lunar-api': typeof DocsLunarApiRoute
-  '/docs/usage-quota': typeof DocsUsageQuotaRoute
-  '/docs': typeof DocsIndexRoute
   '/relationship-compatibility': typeof RelationshipCompatibilityIndexRoute
   '/seven-number': typeof SevenNumberIndexRoute
   '/tarot': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/line/webhook': typeof ApiLineWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_protected': typeof ProtectedRouteWithChildren
   '/date-of-birth': typeof DateOfBirthRoute
-  '/docs': typeof DocsRouteWithChildren
   '/signin': typeof SigninRoute
-  '/_protected/api-keys': typeof ProtectedApiKeysRoute
   '/_protected/me': typeof ProtectedMeRoute
-  '/api/lunar-date': typeof ApiLunarDateRoute
-  '/docs/authentication': typeof DocsAuthenticationRoute
-  '/docs/lunar-api': typeof DocsLunarApiRoute
-  '/docs/usage-quota': typeof DocsUsageQuotaRoute
-  '/docs/': typeof DocsIndexRoute
   '/relationship-compatibility/': typeof RelationshipCompatibilityIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
   '/tarot/': typeof TarotIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/line/webhook': typeof ApiLineWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/date-of-birth'
-    | '/docs'
     | '/signin'
-    | '/api-keys'
     | '/me'
-    | '/api/lunar-date'
-    | '/docs/authentication'
-    | '/docs/lunar-api'
-    | '/docs/usage-quota'
-    | '/docs/'
     | '/relationship-compatibility/'
     | '/seven-number/'
     | '/tarot/'
     | '/api/auth/$'
+    | '/api/line/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/date-of-birth'
     | '/signin'
-    | '/api-keys'
     | '/me'
-    | '/api/lunar-date'
-    | '/docs/authentication'
-    | '/docs/lunar-api'
-    | '/docs/usage-quota'
-    | '/docs'
     | '/relationship-compatibility'
     | '/seven-number'
     | '/tarot'
     | '/api/auth/$'
+    | '/api/line/webhook'
   id:
     | '__root__'
     | '/'
     | '/_protected'
     | '/date-of-birth'
-    | '/docs'
     | '/signin'
-    | '/_protected/api-keys'
     | '/_protected/me'
-    | '/api/lunar-date'
-    | '/docs/authentication'
-    | '/docs/lunar-api'
-    | '/docs/usage-quota'
-    | '/docs/'
     | '/relationship-compatibility/'
     | '/seven-number/'
     | '/tarot/'
     | '/api/auth/$'
+    | '/api/line/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProtectedRoute: typeof ProtectedRouteWithChildren
   DateOfBirthRoute: typeof DateOfBirthRoute
-  DocsRoute: typeof DocsRouteWithChildren
   SigninRoute: typeof SigninRoute
-  ApiLunarDateRoute: typeof ApiLunarDateRoute
   RelationshipCompatibilityIndexRoute: typeof RelationshipCompatibilityIndexRoute
   SevenNumberIndexRoute: typeof SevenNumberIndexRoute
   TarotIndexRoute: typeof TarotIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiLineWebhookRoute: typeof ApiLineWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -233,13 +162,6 @@ declare module '@tanstack/react-router' {
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/date-of-birth': {
@@ -284,41 +206,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RelationshipCompatibilityIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/': {
-      id: '/docs/'
-      path: '/'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/usage-quota': {
-      id: '/docs/usage-quota'
-      path: '/usage-quota'
-      fullPath: '/docs/usage-quota'
-      preLoaderRoute: typeof DocsUsageQuotaRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/lunar-api': {
-      id: '/docs/lunar-api'
-      path: '/lunar-api'
-      fullPath: '/docs/lunar-api'
-      preLoaderRoute: typeof DocsLunarApiRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/authentication': {
-      id: '/docs/authentication'
-      path: '/authentication'
-      fullPath: '/docs/authentication'
-      preLoaderRoute: typeof DocsAuthenticationRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/api/lunar-date': {
-      id: '/api/lunar-date'
-      path: '/api/lunar-date'
-      fullPath: '/api/lunar-date'
-      preLoaderRoute: typeof ApiLunarDateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_protected/me': {
       id: '/_protected/me'
       path: '/me'
@@ -326,12 +213,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedMeRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_protected/api-keys': {
-      id: '/_protected/api-keys'
-      path: '/api-keys'
-      fullPath: '/api-keys'
-      preLoaderRoute: typeof ProtectedApiKeysRouteImport
-      parentRoute: typeof ProtectedRoute
+    '/api/line/webhook': {
+      id: '/api/line/webhook'
+      path: '/api/line/webhook'
+      fullPath: '/api/line/webhook'
+      preLoaderRoute: typeof ApiLineWebhookRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -344,12 +231,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface ProtectedRouteChildren {
-  ProtectedApiKeysRoute: typeof ProtectedApiKeysRoute
   ProtectedMeRoute: typeof ProtectedMeRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
-  ProtectedApiKeysRoute: ProtectedApiKeysRoute,
   ProtectedMeRoute: ProtectedMeRoute,
 }
 
@@ -357,33 +242,16 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
   ProtectedRouteChildren,
 )
 
-interface DocsRouteChildren {
-  DocsAuthenticationRoute: typeof DocsAuthenticationRoute
-  DocsLunarApiRoute: typeof DocsLunarApiRoute
-  DocsUsageQuotaRoute: typeof DocsUsageQuotaRoute
-  DocsIndexRoute: typeof DocsIndexRoute
-}
-
-const DocsRouteChildren: DocsRouteChildren = {
-  DocsAuthenticationRoute: DocsAuthenticationRoute,
-  DocsLunarApiRoute: DocsLunarApiRoute,
-  DocsUsageQuotaRoute: DocsUsageQuotaRoute,
-  DocsIndexRoute: DocsIndexRoute,
-}
-
-const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProtectedRoute: ProtectedRouteWithChildren,
   DateOfBirthRoute: DateOfBirthRoute,
-  DocsRoute: DocsRouteWithChildren,
   SigninRoute: SigninRoute,
-  ApiLunarDateRoute: ApiLunarDateRoute,
   RelationshipCompatibilityIndexRoute: RelationshipCompatibilityIndexRoute,
   SevenNumberIndexRoute: SevenNumberIndexRoute,
   TarotIndexRoute: TarotIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiLineWebhookRoute: ApiLineWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

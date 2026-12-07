@@ -3,6 +3,7 @@ import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button, buttonVariants } from "../ui/button";
 import { RiArrowDownSLine } from "@remixicon/react";
+import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,7 +17,12 @@ export function UserButton() {
   const { data: session, isPending } = authClient.useSession();
 
   if (isPending) {
-    return <div className="w-9 h-9 rounded-full bg-muted animate-pulse" />;
+    // same label, hidden, so the placeholder is exactly as wide as the sign-in button
+    return (
+      <span aria-hidden className={cn(buttonVariants(), "bg-muted text-transparent select-none animate-pulse")}>
+        เข้าสู่ระบบ
+      </span>
+    );
   }
 
   if (session) {
@@ -35,15 +41,9 @@ export function UserButton() {
           <DropdownMenuLabel>
             <div className="flex flex-col space-y-1">
               <p className="text-sm font-medium leading-none">{session.user.name}</p>
-              <p className="text-xs leading-none text-muted-foreground">{session.user.email}</p>
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem asChild>
-            <Link to="/api-keys" className="cursor-pointer">
-              จัดการ API Keys
-            </Link>
-          </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link to="/date-of-birth" className="cursor-pointer">
               จัดการวันเดือนปีเกิด
