@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { useForm } from '@tanstack/react-form'
 import { useState } from 'react'
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { getServerThaiCalendarBySolarTime } from '@/lib/calendar.functions'
 import SevenNumberChart from './-seven-number-chart'
@@ -124,18 +125,18 @@ function RouteComponent() {
   return (
     <div className="flex flex-col items-center gap-8 py-10 w-full">
       <div className='w-full'>
-        <h1 className='text-left font-bold text-4xl text-primary w-full'>ดูดวงเลขเจ็ดตัวเก้าฐาน</h1>
+        <h1 className='text-left font-bold text-3xl md:text-4xl text-balance text-primary w-full'>ดูดวงเลขเจ็ดตัวเก้าฐาน</h1>
         {/* <p className="text-left text-muted-foreground">ผู้จัดทำได้</p> */}
       </div>
       {!calendarData && (
-        <Card className='w-full'>
-          <CardHeader>
+        <Card className='w-full max-w-xl self-start md:overflow-visible md:rounded-none md:bg-transparent md:py-0 md:ring-0'>
+          <CardHeader className='md:px-0'>
             <CardTitle>กรอกข้อมูลวันเดือนปีเกิด</CardTitle>
             <CardDescription>
-              ข้อมูลของคุณถูกจัดเก็บไว้อย่างปลอดภัยในเบราว์เซอร์ส่วนบุคคล โดยไม่มีการบันทึกข้อมูลลงในฐานข้อมูล
+              เบราว์เซอร์จะจำวันเวลาเกิดไว้ให้ และจะบันทึกลงบัญชีของคุณเมื่อกดบันทึกเท่านั้น
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="md:px-0">
             {!isMounted ? (
               <div className="flex flex-col gap-6">
                 <BirthDataFormSkeleton />
@@ -156,8 +157,10 @@ function RouteComponent() {
                   selector={(state: any) => [state.canSubmit]}
                   children={([canSubmit]: any) => (
                     <div className="flex flex-col gap-4">
-                      {isLoading && (
-                        <div className="bg-muted/30 rounded-lg p-5 border border-border/50 space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                      <Dialog open={isLoading}>
+                        <DialogContent showCloseButton={false} aria-describedby={undefined}>
+                          <DialogTitle>กำลังทำนายดวงชะตา</DialogTitle>
+                          <div className="space-y-3" role="status">
                           <div className="flex items-center gap-3">
                             {loadingStep === 1 ? (
                               <Spinner className="size-5 text-primary" />
@@ -188,8 +191,9 @@ function RouteComponent() {
                               กำลังวิเคราะห์พื้นดวงและเขียนดวงเลขเจ็ดตัวเก้าฐาน
                             </span>
                           </div>
-                        </div>
-                      )}
+                          </div>
+                        </DialogContent>
+                      </Dialog>
 
                       <Button
                         type="submit"

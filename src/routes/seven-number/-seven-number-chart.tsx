@@ -1,5 +1,5 @@
 import { Spinner } from "@/components/ui/spinner"
-import { CheckIcon, SaveIcon, TriangleAlertIcon, MoonIcon } from "lucide-react"
+import { CheckIcon, SaveIcon, MoonIcon } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardContent, CardAction } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
@@ -16,6 +16,7 @@ import { listSavedBirthDates, saveBirthDate } from '@/lib/date-of-birth.function
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useServerFn } from '@tanstack/react-start'
+import { cn } from '@/lib/utils'
 
 interface SevenNumberChartProps {
   data: {
@@ -184,13 +185,13 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
           <div className="space-y-6">
             {/* Name */}
             <div className="flex flex-col gap-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider">เจ้าชะตา</span>
-              <span className="text-2xl font-bold text-primary">{name || 'ไม่ระบุชื่อ'}</span>
+              <span className="text-xs text-muted-foreground">เจ้าชะตา</span>
+              <span className={name ? "text-2xl font-bold text-primary" : "text-base text-muted-foreground"}>{name || 'ไม่ระบุชื่อ'}</span>
             </div>
 
             {/* Section 1: Birth Details — Solar */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">ข้อมูลการเกิด (สุริยคติ)</p>
+              <p className="text-sm font-semibold mb-3">ข้อมูลการเกิด (สุริยคติ)</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 px-0 items-start">
                 <div className="flex flex-col">
                   <span className="text-xs text-muted-foreground mb-1">วันที่เกิด</span>
@@ -210,10 +211,10 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
 
                 {/* Age */}
                 <div className="flex flex-col col-span-2 md:col-span-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">อายุ</p>
+                  <p className="text-sm font-semibold mb-3">อายุ</p>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     <div className="flex flex-col">
-                      <span className="text-xs text-muted-foreground mb-1">อายุ</span>
+                      <span className="text-xs text-muted-foreground mb-1">อายุจริง</span>
                       <span className="font-semibold text-base">
                         {ageYears} ปี {ageMonthsRemainder} เดือน {ageDaysComp} วัน
                       </span>
@@ -234,7 +235,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
 
             {/* Section 2: Lunar Calendar */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">ข้อมูลปฏิทินจันทรคติ</p>
+              <p className="text-sm font-semibold mb-3">ข้อมูลปฏิทินจันทรคติ</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 px-0 items-start">
                 <div className="flex flex-col">
                   <span className="text-xs text-muted-foreground mb-1">วันจันทรคติ</span>
@@ -250,59 +251,20 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
 
             {/* Section 3: Astrological Data */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">ข้อมูลทางโหราศาสตร์</p>
+              <p className="text-sm font-semibold mb-3">ข้อมูลทางโหราศาสตร์</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 px-0 items-start">
                 <div className="flex flex-col col-span-2 md:col-span-1">
                   <span className="text-xs text-muted-foreground mb-1">วันทางโหราศาสตร์</span>
-                  <div className="flex items-center gap-1.5">
-                    {(isAdjusted || isWedNight) ? (
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <div className="flex items-center gap-1.5 cursor-help">
-                            <span className="font-semibold text-base text-red-500">
-                              วัน{effectiveDayName}
-                            </span>
-                            <TriangleAlertIcon className="size-4 text-red-500" />
-                          </div>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <div className="space-y-1">
-                            {isAdjusted && <p>ปรับวันเกิดจากวัน{calendarDayName} (ก่อนพระอาทิตย์ขึ้น)</p>}
-                            {isWedNight && <p>วันพุธกลางคืน (ราหู)</p>}
-                          </div>
-                        </TooltipContent>
-                      </Tooltip>
-                    ) : (
-                      <span className="font-semibold text-base">
-                        วัน{effectiveDayName}
-                      </span>
-                    )}
-                  </div>
+                  <span className={cn("font-semibold text-base", (isAdjusted || isWedNight) && "text-primary")}>
+                    วัน{effectiveDayName}
+                  </span>
                 </div>
 
                 <div className="flex flex-col">
                   <span className="text-xs text-muted-foreground mb-1">ปีนักษัตร</span>
-                  <div className="flex items-center gap-1.5">
-                    {isAnimalShifted ? (
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <div className="flex items-center gap-1.5 cursor-help">
-                            <span className="font-semibold text-base text-red-500">
-                              {animalYearLabel}
-                            </span>
-                            <TriangleAlertIcon className="size-4 text-red-500" />
-                          </div>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>ปรับปีนักษัตรจาก{solarAnimalYearLabel}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    ) : (
-                      <span className="font-semibold text-base">
-                        {animalYearLabel}
-                      </span>
-                    )}
-                  </div>
+                  <span className={cn("font-semibold text-base", isAnimalShifted && "text-primary")}>
+                    {animalYearLabel}
+                  </span>
                 </div>
 
                 <div className="flex flex-col col-span-2 md:col-span-1">

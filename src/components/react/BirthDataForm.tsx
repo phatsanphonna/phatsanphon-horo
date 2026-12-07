@@ -121,10 +121,10 @@ function BirthDataFormInner({
     <div className="flex flex-col gap-6">
       {/* Saved Profiles Quick Select */}
       {session && savedDates && savedDates.length > 0 && (
-        <div className="flex flex-col gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
+        <div className="flex flex-col gap-2 max-w-md p-3 rounded-lg bg-primary/5 border border-primary/10">
           <div className="flex items-center gap-2 mb-1">
             <UserIcon className="size-4 text-primary" />
-            <Label className="text-xs font-semibold text-primary uppercase tracking-wider">เลือกจากที่บันทึกไว้</Label>
+            <Label className="text-xs font-semibold text-primary">เลือกจากที่บันทึกไว้</Label>
           </div>
           <Select onValueChange={(id) => {
             const selected = savedDates.find(d => d.id === id)
@@ -135,7 +135,7 @@ function BirthDataFormInner({
               form.setFieldValue('year', selected.year)
             }
           }}>
-            <SelectTrigger className="bg-background">
+            <SelectTrigger className="w-full bg-background">
               <SelectValue placeholder="เลือกรายชื่อที่บันทึกไว้..." />
             </SelectTrigger>
             <SelectContent>

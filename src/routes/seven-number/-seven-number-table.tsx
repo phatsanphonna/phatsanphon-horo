@@ -94,7 +94,6 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
               <tr
                 key={rowIndex}
                 className={cn(
-                  "transition-colors hover:bg-muted/50",
                   isSummaryRow && "bg-muted/30"
                 )}
               >
@@ -108,7 +107,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
                   <td
                     key={colIndex}
                     className={cn(
-                      'p-1.5 md:p-2 text-center align-middle relative group',
+                      'px-0.5 py-2 md:p-2 text-center align-middle relative group',
                       fillBorder(rowIndex, colIndex)
                     )}
                   >
@@ -122,9 +121,9 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
                       </span>
                       {(cell.word || rowIndex === 3) && (
                         <span className={cn(
-                          "leading-tight font-medium",
-                          isZoomed ? "text-[10px] md:text-sm" : "text-[8px] md:text-[11px]",
-                          isPredictiveRow ? "text-primary/70" : "text-muted-foreground/80"
+                          "leading-snug font-medium break-words max-w-full",
+                          isZoomed ? "text-xs md:text-sm" : "text-[10px] md:text-xs",
+                          isPredictiveRow ? "text-primary" : "text-muted-foreground"
                         )}>
                           {rowIndex === 3 ? (STAR_POWER[cell.value] ?? '') : cell.word}
                         </span>
@@ -163,7 +162,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
           </DialogContent>
         </Dialog>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-2 md:px-6">
         {renderTable(false)}
       </CardContent>
     </Card>
