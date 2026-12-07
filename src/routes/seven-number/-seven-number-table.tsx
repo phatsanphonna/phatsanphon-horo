@@ -1,3 +1,4 @@
+import { MaximizeIcon } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import {
@@ -8,7 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { RiFullscreenLine } from "@remixicon/react"
+
 
 interface SevenNumberTableProps {
   matrix: number[][]
@@ -148,7 +149,7 @@ const SevenNumberTable = ({ matrix }: SevenNumberTableProps) => {
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
-              <RiFullscreenLine className="size-5" />
+              <MaximizeIcon className="size-5" />
               <span className="sr-only">Zoom chart</span>
             </Button>
           </DialogTrigger>

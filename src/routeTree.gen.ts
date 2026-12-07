@@ -9,45 +9,40 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SigninRouteImport } from './routes/signin'
-import { Route as DateOfBirthRouteImport } from './routes/date-of-birth'
-import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TarotIndexRouteImport } from './routes/tarot/index'
-import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
-import { Route as RelationshipCompatibilityIndexRouteImport } from './routes/relationship-compatibility/index'
+import { Route as ProtectedRouteImport } from './routes/_protected'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as ProtectedDateOfBirthRouteImport } from './routes/_protected/date-of-birth'
 import { Route as ProtectedMeRouteImport } from './routes/_protected/me'
-import { Route as ApiLineWebhookRouteImport } from './routes/api/line/webhook'
+import { Route as RelationshipCompatibilityIndexRouteImport } from './routes/relationship-compatibility/index'
+import { Route as SevenNumberIndexRouteImport } from './routes/seven-number/index'
+import { Route as TarotIndexRouteImport } from './routes/tarot/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiLineWebhookRouteImport } from './routes/api/line/webhook'
 
-const SigninRoute = SigninRouteImport.update({
-  id: '/signin',
-  path: '/signin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DateOfBirthRoute = DateOfBirthRouteImport.update({
-  id: '/date-of-birth',
-  path: '/date-of-birth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedRoute = ProtectedRouteImport.update({
   id: '/_protected',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TarotIndexRoute = TarotIndexRouteImport.update({
-  id: '/tarot/',
-  path: '/tarot/',
-  getParentRoute: () => rootRouteImport,
+const ProtectedDateOfBirthRoute = ProtectedDateOfBirthRouteImport.update({
+  id: '/date-of-birth',
+  path: '/date-of-birth',
+  getParentRoute: () => ProtectedRoute,
 } as any)
-const SevenNumberIndexRoute = SevenNumberIndexRouteImport.update({
-  id: '/seven-number/',
-  path: '/seven-number/',
-  getParentRoute: () => rootRouteImport,
+const ProtectedMeRoute = ProtectedMeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => ProtectedRoute,
 } as any)
 const RelationshipCompatibilityIndexRoute =
   RelationshipCompatibilityIndexRouteImport.update({
@@ -55,14 +50,14 @@ const RelationshipCompatibilityIndexRoute =
     path: '/relationship-compatibility/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProtectedMeRoute = ProtectedMeRouteImport.update({
-  id: '/me',
-  path: '/me',
-  getParentRoute: () => ProtectedRoute,
+const SevenNumberIndexRoute = SevenNumberIndexRouteImport.update({
+  id: '/seven-number/',
+  path: '/seven-number/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ApiLineWebhookRoute = ApiLineWebhookRouteImport.update({
-  id: '/api/line/webhook',
-  path: '/api/line/webhook',
+const TarotIndexRoute = TarotIndexRouteImport.update({
+  id: '/tarot/',
+  path: '/tarot/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -70,11 +65,16 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLineWebhookRoute = ApiLineWebhookRouteImport.update({
+  id: '/api/line/webhook',
+  path: '/api/line/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/date-of-birth': typeof DateOfBirthRoute
   '/signin': typeof SigninRoute
+  '/date-of-birth': typeof ProtectedDateOfBirthRoute
   '/me': typeof ProtectedMeRoute
   '/relationship-compatibility/': typeof RelationshipCompatibilityIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
@@ -84,8 +84,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/date-of-birth': typeof DateOfBirthRoute
   '/signin': typeof SigninRoute
+  '/date-of-birth': typeof ProtectedDateOfBirthRoute
   '/me': typeof ProtectedMeRoute
   '/relationship-compatibility': typeof RelationshipCompatibilityIndexRoute
   '/seven-number': typeof SevenNumberIndexRoute
@@ -97,8 +97,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_protected': typeof ProtectedRouteWithChildren
-  '/date-of-birth': typeof DateOfBirthRoute
   '/signin': typeof SigninRoute
+  '/_protected/date-of-birth': typeof ProtectedDateOfBirthRoute
   '/_protected/me': typeof ProtectedMeRoute
   '/relationship-compatibility/': typeof RelationshipCompatibilityIndexRoute
   '/seven-number/': typeof SevenNumberIndexRoute
@@ -110,8 +110,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/date-of-birth'
     | '/signin'
+    | '/date-of-birth'
     | '/me'
     | '/relationship-compatibility/'
     | '/seven-number/'
@@ -121,8 +121,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/date-of-birth'
     | '/signin'
+    | '/date-of-birth'
     | '/me'
     | '/relationship-compatibility'
     | '/seven-number'
@@ -133,8 +133,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_protected'
-    | '/date-of-birth'
     | '/signin'
+    | '/_protected/date-of-birth'
     | '/_protected/me'
     | '/relationship-compatibility/'
     | '/seven-number/'
@@ -146,7 +146,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProtectedRoute: typeof ProtectedRouteWithChildren
-  DateOfBirthRoute: typeof DateOfBirthRoute
   SigninRoute: typeof SigninRoute
   RelationshipCompatibilityIndexRoute: typeof RelationshipCompatibilityIndexRoute
   SevenNumberIndexRoute: typeof SevenNumberIndexRoute
@@ -157,18 +156,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signin': {
-      id: '/signin'
-      path: '/signin'
-      fullPath: '/signin'
-      preLoaderRoute: typeof SigninRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/date-of-birth': {
-      id: '/date-of-birth'
-      path: '/date-of-birth'
-      fullPath: '/date-of-birth'
-      preLoaderRoute: typeof DateOfBirthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected': {
@@ -178,18 +170,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tarot/': {
-      id: '/tarot/'
-      path: '/tarot'
-      fullPath: '/tarot/'
-      preLoaderRoute: typeof TarotIndexRouteImport
+    '/_protected/date-of-birth': {
+      id: '/_protected/date-of-birth'
+      path: '/date-of-birth'
+      fullPath: '/date-of-birth'
+      preLoaderRoute: typeof ProtectedDateOfBirthRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/me': {
+      id: '/_protected/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof ProtectedMeRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/relationship-compatibility/': {
+      id: '/relationship-compatibility/'
+      path: '/relationship-compatibility'
+      fullPath: '/relationship-compatibility/'
+      preLoaderRoute: typeof RelationshipCompatibilityIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/seven-number/': {
@@ -199,25 +205,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SevenNumberIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/relationship-compatibility/': {
-      id: '/relationship-compatibility/'
-      path: '/relationship-compatibility'
-      fullPath: '/relationship-compatibility/'
-      preLoaderRoute: typeof RelationshipCompatibilityIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_protected/me': {
-      id: '/_protected/me'
-      path: '/me'
-      fullPath: '/me'
-      preLoaderRoute: typeof ProtectedMeRouteImport
-      parentRoute: typeof ProtectedRoute
-    }
-    '/api/line/webhook': {
-      id: '/api/line/webhook'
-      path: '/api/line/webhook'
-      fullPath: '/api/line/webhook'
-      preLoaderRoute: typeof ApiLineWebhookRouteImport
+    '/tarot/': {
+      id: '/tarot/'
+      path: '/tarot'
+      fullPath: '/tarot/'
+      preLoaderRoute: typeof TarotIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -227,14 +219,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/line/webhook': {
+      id: '/api/line/webhook'
+      path: '/api/line/webhook'
+      fullPath: '/api/line/webhook'
+      preLoaderRoute: typeof ApiLineWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface ProtectedRouteChildren {
+  ProtectedDateOfBirthRoute: typeof ProtectedDateOfBirthRoute
   ProtectedMeRoute: typeof ProtectedMeRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedDateOfBirthRoute: ProtectedDateOfBirthRoute,
   ProtectedMeRoute: ProtectedMeRoute,
 }
 
@@ -245,7 +246,6 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProtectedRoute: ProtectedRouteWithChildren,
-  DateOfBirthRoute: DateOfBirthRoute,
   SigninRoute: SigninRoute,
   RelationshipCompatibilityIndexRoute: RelationshipCompatibilityIndexRoute,
   SevenNumberIndexRoute: SevenNumberIndexRoute,

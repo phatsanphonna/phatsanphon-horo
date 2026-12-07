@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
-import { ensureSession } from '@/lib/functions/auth'
+import { ensureSession } from '@/lib/auth.functions'
 
 export const Route = createFileRoute('/_protected')({
   beforeLoad: async ({ location }) => {

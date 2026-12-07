@@ -1,22 +1,29 @@
+import { SparkleIcon } from "lucide-react"
+import { RiLineFill } from "@remixicon/react"
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/spinner'
 import { authClient } from '@/lib/auth-client'
-import { RiLineFill, RiSparklingFill } from '@remixicon/react'
+import { safeRedirect } from '@/lib/safe-redirect'
+
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
 export const Route = createFileRoute('/signin')({
+  validateSearch: (search): { redirect?: string } => ({
+    redirect: safeRedirect(search.redirect),
+  }),
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const { redirect } = Route.useSearch()
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null)
 
   const signIn = async (provider: string) => {
     setLoadingProvider(provider)
     try {
-      await authClient.signIn.social({ provider })
+      await authClient.signIn.social({ provider, callbackURL: redirect })
     } finally {
       // Reset state if the redirect fails or is cancelled
       setLoadingProvider(null)
@@ -27,25 +34,14 @@ function RouteComponent() {
     <div className="flex min-h-[calc(100svh-7rem)] w-full items-center justify-center py-6 md:py-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex justify-center items-center gap-3 md:gap-4 mb-2">
-          <a
-            href="https://phatsanphon.com"
-            className="select-none text-xl md:text-2xl font-bold tracking-tight"
-          >
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-foreground to-primary">
-              Phatsanphon.
-            </span>
-          </a>
-
-          <span className="text-xl md:text-2xl font-light text-muted-foreground/30 select-none">/</span>
-
           <Link
             to="/"
             className="group text-xl md:text-2xl font-medium tracking-tight inline-flex items-center select-none transition-colors"
           >
             <span className="transition-all duration-300 group-hover:text-primary">
-              โหรา
+              horapat
             </span>
-            <RiSparklingFill className="ml-1 text-primary transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
+            <SparkleIcon fill="currentColor" size={24} className="ml-1 text-primary transition-all duration-500 ease-out group-hover:scale-135 group-hover:rotate-180" />
           </Link>
         </div>
 

@@ -4,11 +4,12 @@
  * The virtualizer is mounted inside a child component so it only runs when the
  * Popover Portal is in the DOM.
  */
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import * as React from "react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
-import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react"
+
 
 export interface VirtualSelectOption {
   value: number
@@ -85,7 +86,7 @@ function VirtualList({
                 onClick={() => onValueChange(option.value)}
               >
                 <span className="flex-1 text-left">{option.label}</span>
-                {isSelected && <RiCheckLine className="size-4 shrink-0" />}
+                {isSelected && <CheckIcon className="size-4 shrink-0" />}
               </button>
             </div>
           )
@@ -124,7 +125,7 @@ export function VirtualSelect({
           )}
         >
           <span>{selectedOption ? selectedOption.label : placeholder}</span>
-          <RiArrowDownSLine className="size-4 text-muted-foreground shrink-0" />
+          <ChevronDownIcon className="size-4 text-muted-foreground shrink-0" />
         </button>
       </PopoverTrigger>
 

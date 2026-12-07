@@ -1,6 +1,6 @@
 import { createMiddleware } from "@tanstack/react-start"
 import { getRequestHeaders } from "@tanstack/react-start/server"
-import { auth } from "../auth"
+import { auth } from "./auth.server"
 
 export const authMiddleware = createMiddleware().server(
   async ({ next }) => {

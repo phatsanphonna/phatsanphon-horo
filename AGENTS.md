@@ -8,7 +8,10 @@ Vite, Tailwind CSS, and Drizzle. File-based pages and API handlers live in
 application components in `src/components/react/` and shadcn primitives in
 `src/components/ui/`. Domain logic, authentication, server functions,
 middleware, and database code belong in `src/lib/`; schemas and queries are
-separated under `src/lib/db/schema/` and `src/lib/db/query/`. Static files go in
+separated under `src/lib/db/schema/` and `src/lib/db/query/`. Follow the TanStack
+Start file naming: `*.functions.ts` holds `createServerFn` wrappers (importable
+anywhere), `*.middleware.ts` holds middleware, `*.server.ts` holds server-only code, and plain `*.ts` is client-safe.
+Static files go in
 `public/`, while global styles are in `src/styles.css`. Do not edit
 `src/routeTree.gen.ts`; TanStack Router regenerates it.
 

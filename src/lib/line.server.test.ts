@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHmac } from "node:crypto"
 import { afterEach, expect, test, vi } from "vitest"
-import { handleLineWebhook } from "./line"
+import { handleLineWebhook } from "./line.server"
 
 const body = JSON.stringify({
   events: [

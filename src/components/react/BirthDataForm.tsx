@@ -1,3 +1,4 @@
+import { UserIcon, CircleQuestionMarkIcon } from "lucide-react"
 import { useEffect } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -6,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { VirtualSelect } from "@/components/react/VirtualSelect";
 import { authClient } from "@/lib/auth-client";
-import { listSavedBirthDates } from "@/lib/functions/date-of-birth";
+import { listSavedBirthDates } from "@/lib/date-of-birth.functions";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { RiUserSharedLine, RiCake2Line, RiNumbersLine, RiQuestionLine } from "@remixicon/react";
+
 import {
   Tooltip,
   TooltipContent,
@@ -122,7 +123,7 @@ function BirthDataFormInner({
       {session && savedDates && savedDates.length > 0 && (
         <div className="flex flex-col gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
           <div className="flex items-center gap-2 mb-1">
-            <RiUserSharedLine className="size-4 text-primary" />
+            <UserIcon className="size-4 text-primary" />
             <Label className="text-xs font-semibold text-primary uppercase tracking-wider">เลือกจากที่บันทึกไว้</Label>
           </div>
           <Select onValueChange={(id) => {
@@ -198,7 +199,7 @@ function BirthDataFormInner({
 
       {/* Line 3: Date of Birth */}
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
           <Label>วัน/เดือน/ปีเกิด</Label>
           <Button
             type="button"
@@ -264,7 +265,7 @@ function BirthDataFormInner({
 
       {/* Line 4: Birth Time */}
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
           <Label>เวลาที่เกิด</Label>
           <div className="flex items-center gap-1">
             <Button
@@ -281,7 +282,7 @@ function BirthDataFormInner({
             </Button>
             <Tooltip>
               <TooltipTrigger asChild>
-                <RiQuestionLine className="w-3.5 h-3.5 text-muted-foreground/60 cursor-help" />
+                <CircleQuestionMarkIcon className="w-3.5 h-3.5 text-muted-foreground/60 cursor-help" />
               </TooltipTrigger>
               <TooltipContent side="top">
                 หากไม่ทราบเวลาเกิด ระบบจะใช้เวลามาตรฐานคือ 07:00 น. ซึ่งผลการทำนายอาจมีความคลาดเคลื่อนจากเวลาเกิดจริงได้

@@ -1,11 +1,11 @@
 import { createServerFn } from "@tanstack/react-start"
-import { authMiddleware } from "../middlewares/auth"
+import { authMiddleware } from "./auth.middleware"
 import { 
   createDateOfBirth, 
   deleteDateOfBirth, 
   findDateOfBirthByUserID, 
   updateDateOfBirth 
-} from "../db/query/date-of-birth"
+} from "./db/query/date-of-birth.server"
 import { z } from "zod"
 
 const dateOfBirthSchema = z.object({
@@ -23,7 +23,7 @@ export const listSavedBirthDates = createServerFn({ method: "GET" })
 
 export const saveBirthDate = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .inputValidator(dateOfBirthSchema)
+  .validator(dateOfBirthSchema)
   .handler(async ({ data, context }) => {
     return await createDateOfBirth({
       ownerId: context.session.user.id,
@@ -33,14 +33,14 @@ export const saveBirthDate = createServerFn({ method: "POST" })
 
 export const removeBirthDate = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .inputValidator(z.string())
+  .validator(z.string())
   .handler(async ({ data, context }) => {
     return await deleteDateOfBirth(data, context.session.user.id)
   })
 
 export const updateBirthDate = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .inputValidator(z.object({
+  .validator(z.object({
     id: z.string(),
     data: dateOfBirthSchema.partial()
   }))

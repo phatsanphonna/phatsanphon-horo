@@ -1,9 +1,10 @@
+import { LinkIcon } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { useServerFn } from "@tanstack/react-start"
-import { getHousePairMeaningsFn } from "@/lib/functions/house"
+import { getHousePairMeaningsFn } from "@/lib/house.functions"
 import { useMemo } from "react"
-import { RiLinksLine } from "@remixicon/react"
+
 import { Separator } from "@/components/ui/separator"
 
 const HOUSE_NAMES: Record<number, string> = {
@@ -119,7 +120,7 @@ const SevenNumberPrediction = ({ matrix }: SevenNumberPredictionProps) => {
                 {res.meanings.map((item: any, idx) => (
                   <div key={idx} className="relative">
                     <div className="flex items-center gap-2 mb-2 text-primary font-medium">
-                      <RiLinksLine className="size-4" />
+                      <LinkIcon className="size-4" />
                       <span>
                         {item.nameA} + {item.nameB}
                       </span>

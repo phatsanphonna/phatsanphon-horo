@@ -139,3 +139,22 @@ body {
   from { transform: scaleX(0); }
   to { transform: scaleX(0.95); }
 }
+
+/* decorative gold rings, half off the right edge */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  top: 50%;
+  right: -28rem;
+  width: 56rem;
+  height: 56rem;
+  translate: 0 -50%;
+  background: repeating-radial-gradient(
+    circle closest-side,
+    transparent 0 calc(4rem - 1px),
+    color-mix(in oklab, var(--primary) 22%, transparent) 0 4rem
+  );
+  mask-image: radial-gradient(circle closest-side, black 40%, transparent);
+}

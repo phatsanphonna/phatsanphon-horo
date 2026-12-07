@@ -1,9 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getHousePairMeanings } from "../db/query/house";
+import { getHousePairMeanings } from "./db/query/house.server";
 import { z } from "zod";
 
 export const getHousePairMeaningsFn = createServerFn({ method: "GET" })
-  .inputValidator(z.array(z.object({
+  .validator(z.array(z.object({
     a: z.number(),
     b: z.number()
   })))

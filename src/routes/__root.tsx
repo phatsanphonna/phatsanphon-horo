@@ -30,11 +30,11 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "ภัทร์สรรพ์พร.โหรา (Phatsanphon.horo)",
+        title: "horapat",
       },
       {
         property: "og:title",
-        content: "ภัทร์สรรพ์พร.โหรา (Phatsanphon.horo)",
+        content: "horapat",
       },
     ],
     links: [

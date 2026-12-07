@@ -1,6 +1,8 @@
+import { Spinner } from "@/components/ui/spinner"
+import { CheckIcon, SaveIcon, TriangleAlertIcon, MoonIcon } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardContent, CardAction } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { RiCheckLine, RiErrorWarningLine, RiLoader4Line, RiMoonFill, RiSaveLine } from '@remixicon/react'
+
 import {
   Tooltip,
   TooltipContent,
@@ -10,7 +12,7 @@ import {
 import SevenNumberTable from './-seven-number-table'
 import { Button } from '@/components/ui/button'
 import { authClient } from '@/lib/auth-client'
-import { listSavedBirthDates, saveBirthDate } from '@/lib/functions/date-of-birth'
+import { listSavedBirthDates, saveBirthDate } from '@/lib/date-of-birth.functions'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useServerFn } from '@tanstack/react-start'
@@ -154,11 +156,11 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
                 disabled={saveMutation.isPending || isAlreadySaved}
               >
                 {saveMutation.isPending ? (
-                  <RiLoader4Line className="animate-spin" />
+                  <Spinner />
                 ) : isAlreadySaved ? (
-                  <RiCheckLine />
+                  <CheckIcon />
                 ) : (
-                  <RiSaveLine />
+                  <SaveIcon />
                 )}
                 {isAlreadySaved ? 'บันทึกแล้ว' : 'บันทึกวันเดือนปีเกิด'}
               </Button>
@@ -167,7 +169,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
                 <TooltipTrigger asChild>
                   <div className="cursor-not-allowed">
                     <Button variant='secondary' disabled className="pointer-events-none opacity-50">
-                      <RiSaveLine />บันทึกวันเดือนปีเกิด
+                      <SaveIcon />บันทึกวันเดือนปีเกิด
                     </Button>
                   </div>
                 </TooltipTrigger>
@@ -260,7 +262,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
                             <span className="font-semibold text-base text-red-500">
                               วัน{effectiveDayName}
                             </span>
-                            <RiErrorWarningLine className="size-4 text-red-500" />
+                            <TriangleAlertIcon className="size-4 text-red-500" />
                           </div>
                         </TooltipTrigger>
                         <TooltipContent>
@@ -288,7 +290,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
                             <span className="font-semibold text-base text-red-500">
                               {animalYearLabel}
                             </span>
-                            <RiErrorWarningLine className="size-4 text-red-500" />
+                            <TriangleAlertIcon className="size-4 text-red-500" />
                           </div>
                         </TooltipTrigger>
                         <TooltipContent>
@@ -332,7 +334,7 @@ const SevenNumberChart = ({ data, name, sex }: SevenNumberChartProps) => {
                 )}
                 {isWedNight && (
                   <Badge variant="secondary">
-                    <RiMoonFill /> พุธกลางคืน (ราหู)
+                    <MoonIcon fill="currentColor" /> พุธกลางคืน (ราหู)
                   </Badge>
                 )}
                 {isAnimalShifted && (

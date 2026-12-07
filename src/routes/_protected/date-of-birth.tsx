@@ -1,9 +1,10 @@
+import { CakeIcon, ClockIcon, Trash2Icon } from "lucide-react"
 import { createFileRoute, useRouter, Link } from '@tanstack/react-router'
 import { useMutation } from '@tanstack/react-query'
-import { listSavedBirthDates, removeBirthDate } from '@/lib/functions/date-of-birth'
+import { listSavedBirthDates, removeBirthDate } from '@/lib/date-of-birth.functions'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { RiCake2Line, RiDeleteBinLine, RiExternalLinkLine, RiTimeLine } from '@remixicon/react'
+
 import { toast } from 'sonner'
 import {
   AlertDialog,
@@ -18,7 +19,7 @@ import {
 import { useState } from 'react'
 import { useServerFn } from '@tanstack/react-start'
 
-export const Route = createFileRoute('/date-of-birth')({
+export const Route = createFileRoute('/_protected/date-of-birth')({
   loader: () => listSavedBirthDates(),
   component: RouteComponent,
 })
@@ -96,7 +97,7 @@ function RouteComponent() {
                 <TableCell colSpan={4} className="h-64 text-center">
                   <div className="flex flex-col items-center justify-center gap-4 text-muted-foreground">
                     <div className="p-4 rounded-full bg-muted/50">
-                      <RiCake2Line className="size-10" />
+                      <CakeIcon className="size-10" />
                     </div>
                     <p className="font-medium text-foreground">ยังไม่มีข้อมูลที่บันทึกไว้</p>
                     <Link to="/seven-number">
@@ -122,7 +123,7 @@ function RouteComponent() {
                   </TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">
                     <div className="flex items-center gap-1.5 text-xs">
-                      <RiTimeLine className="size-3" />
+                      <ClockIcon className="size-3" />
                       {formatDate(item.createdAt)}
                     </div>
                   </TableCell>
@@ -135,7 +136,7 @@ function RouteComponent() {
                         onClick={() => setIdToDelete(item.id)}
                         disabled={deleteMutation.isPending}
                       >
-                        <RiDeleteBinLine className="size-4" />
+                        <Trash2Icon className="size-4" />
                       </Button>
                     </div>
                   </TableCell>

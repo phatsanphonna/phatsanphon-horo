@@ -1,5 +1,6 @@
+import { ArrowRightIcon } from "lucide-react"
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { RiArrowRightLine } from "@remixicon/react"
+
 import { buttonVariants } from "@/components/ui/button"
 import { getDailyOmens } from "@/lib/daily-omens"
 
@@ -38,7 +39,7 @@ function App() {
 
       <section className="flex w-full flex-col items-center gap-3">
         <Link to="/seven-number" className={buttonVariants({ size: "lg", className: "h-12 w-full text-base" })}>
-          ดูดวงเลขเจ็ดตัว <RiArrowRightLine />
+          ดูดวงเลขเจ็ดตัว <ArrowRightIcon />
         </Link>
         <p className="text-sm text-muted-foreground">วิเคราะห์กราฟชีวิตและพื้นดวงชะตาไทยโบราณ</p>
       </section>

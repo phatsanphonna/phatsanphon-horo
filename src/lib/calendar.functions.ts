@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start"
 import z from "zod"
 import SunCalc from "suncalc"
-import { calculateSevenNumber } from "../seven-number"
-import { getThaiLunarDate } from "../lunar-calc"
+import { calculateSevenNumber } from "./seven-number"
+import { getThaiLunarDate } from "./lunar-calc"
 
 const BANGKOK_LAT = 13.752555
 const BANGKOK_LONG = 100.494066
@@ -10,7 +10,7 @@ const BANGKOK_LONG = 100.494066
 export const getServerThaiCalendarBySolarTime = createServerFn({
   method: "POST",
 })
-  .inputValidator(
+  .validator(
     z
       .object({
         date: z.number().min(1).max(31),

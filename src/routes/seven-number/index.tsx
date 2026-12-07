@@ -1,20 +1,21 @@
+import { CheckIcon, ArrowLeftIcon } from "lucide-react"
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 import { useForm } from '@tanstack/react-form'
 import { useState } from 'react'
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { getServerThaiCalendarBySolarTime } from '@/lib/functions/calendar'
+import { getServerThaiCalendarBySolarTime } from '@/lib/calendar.functions'
 import SevenNumberChart from './-seven-number-chart'
 import { useServerFn } from '@tanstack/react-start'
 import { toast } from 'sonner'
 import { Spinner } from '@/components/ui/spinner'
-import { RiArrowLeftLine } from '@remixicon/react'
+
 import { Skeleton } from '@/components/ui/skeleton'
 import { useEffect } from 'react'
 import { BirthDataForm, BirthDataFormSkeleton } from '@/components/react/BirthDataForm'
 import SevenNumberPrediction from './-seven-number-prediction'
-import { RiLoader5Line, RiCheckLine } from '@remixicon/react'
+
 import { cn } from '@/lib/utils'
 
 const formSchema = z.object({
@@ -159,9 +160,9 @@ function RouteComponent() {
                         <div className="bg-muted/30 rounded-lg p-5 border border-border/50 space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-300">
                           <div className="flex items-center gap-3">
                             {loadingStep === 1 ? (
-                              <RiLoader5Line className="size-5 text-primary animate-spin" />
+                              <Spinner className="size-5 text-primary" />
                             ) : (
-                              <RiCheckLine className="size-5 text-primary font-bold" />
+                              <CheckIcon className="size-5 text-primary font-bold" />
                             )}
                             <span className={cn(
                               "text-sm",
@@ -175,9 +176,9 @@ function RouteComponent() {
                             {loadingStep < 2 ? (
                               <div className="size-5 rounded-full border-2 border-muted" />
                             ) : loadingStep === 2 ? (
-                              <RiLoader5Line className="size-5 text-primary animate-spin" />
+                              <Spinner className="size-5 text-primary" />
                             ) : (
-                              <RiCheckLine className="size-5 text-primary font-bold" />
+                              <CheckIcon className="size-5 text-primary font-bold" />
                             )}
                             <span className={cn(
                               "text-sm transition-all duration-300",
@@ -211,7 +212,7 @@ function RouteComponent() {
         <>
           <div className='flex justify-start w-full'>
             <Button onClick={clearCalendarData} variant='ghost'>
-              <RiArrowLeftLine /> ย้อนกลับ
+              <ArrowLeftIcon /> ย้อนกลับ
             </Button>
           </div>
           <SevenNumberChart

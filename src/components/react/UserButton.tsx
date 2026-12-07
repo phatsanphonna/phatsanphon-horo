@@ -1,8 +1,9 @@
+import { ChevronDownIcon } from "lucide-react"
 import { Link } from "@tanstack/react-router";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Button, buttonVariants } from "../ui/button";
-import { RiArrowDownSLine } from "@remixicon/react";
+import { buttonVariants } from "../ui/button";
+
 import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
@@ -34,7 +35,7 @@ export function UserButton() {
               <AvatarImage src={session.user.image ?? undefined} alt={session.user.name} />
               <AvatarFallback>{session.user.name.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
-            <RiArrowDownSLine className="size-4 text-muted-foreground" />
+            <ChevronDownIcon className="size-4 text-muted-foreground" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
