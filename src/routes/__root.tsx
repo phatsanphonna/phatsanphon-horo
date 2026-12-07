@@ -4,7 +4,6 @@ import { TanStackDevtools } from "@tanstack/react-devtools"
 
 import appCss from "../styles.css?url"
 import Navbar from "@/components/react/Navbar"
-import Footer from "@/components/react/Footer"
 import { buttonVariants } from "../components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -79,14 +78,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
-            <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
+            <div className="min-h-screen grid grid-rows-[auto_1fr]">
               <Navbar />
 
               <main className="container mx-auto my-4 px-4 max-w-6xl">
                 {children}
               </main>
-
-              <Footer />
             </div>
           </TooltipProvider>
 

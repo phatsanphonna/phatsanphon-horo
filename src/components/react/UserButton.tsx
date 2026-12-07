@@ -34,7 +34,7 @@ export function UserButton() {
               <AvatarImage src={session.user.image ?? undefined} alt={session.user.name} />
               <AvatarFallback>{session.user.name.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
-            <RiArrowDownSLine className="size-4 text-muted-foreground hidden sm:block" />
+            <RiArrowDownSLine className="size-4 text-muted-foreground" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">

@@ -25,6 +25,7 @@ export function checkIsWanPhra(lunar: ThaiLunarResult): boolean {
 }
 
 export interface DailyOmen {
+  dateLabel: string
   dayName: string
   colorAuspicious: string[]
   colorForbidden: string
@@ -114,6 +115,7 @@ export function getDailyOmens(inputDate: Date = new Date()): DailyOmen {
   }
 
   return {
+    dateLabel: inputDate.toLocaleDateString("th-TH", { dateStyle: "long", timeZone: "Asia/Bangkok" }),
     dayName,
     colorAuspicious: COLOR_MAP[activeDow].good,
     colorForbidden: COLOR_MAP[activeDow].bad,

@@ -24,7 +24,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="flex min-h-[calc(100svh-16.29rem)] w-full items-center justify-center p-6 md:p-10">
+    <div className="flex min-h-[calc(100svh-7rem)] w-full items-center justify-center py-6 md:py-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex justify-center items-center gap-3 md:gap-4 mb-2">
           <a

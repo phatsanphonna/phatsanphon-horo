@@ -47,7 +47,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="flex flex-col gap-8 py-10 px-4 mx-auto w-full">
+    <div className="flex flex-col gap-8 py-10 mx-auto w-full">
       <div className="space-y-1 text-left w-full">
         <h1 className="text-3xl font-bold tracking-tight">ข้อมูลวันเกิดที่บันทึกไว้</h1>
         <p className="text-muted-foreground">

@@ -1,41 +1,12 @@
-import { Link } from "@tanstack/react-router";
-import type { FC } from "react";
-import { RiSparklingFill, RiMenuLine } from "@remixicon/react";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "../ui/navigation-menu"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  SheetClose,
-} from "../ui/sheet"
-import { Button } from "../ui/button"
-import { UserButton } from "./UserButton";
-
-const navLinks = [
-  {
-    label: "ดูดวง",
-    subpage: [
-      { to: "/tarot", label: "ไพ่ยิปซี" },
-      { to: "/seven-number", label: "เลขเจ็ดตัวเก้าฐาน" },
-      { to: "/relationship-compatibility", label: "ดวงสมพงษ์" },
-    ]
-  }
-];
+import type { FC } from "react"
+import { Link } from "@tanstack/react-router"
+import { RiSparklingFill } from "@remixicon/react"
+import { UserButton } from "./UserButton"
 
 const Navbar: FC = () => {
-
   return (
     <nav className="h-16 md:h-20 sticky top-0 bg-background/80 backdrop-blur-md z-50 border-b border-border/40">
-      <div className="flex justify-between items-center container max-w-6xl mx-auto h-full px-4">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 container max-w-6xl mx-auto h-full px-4">
         {/* Logo Section */}
         <div className="flex items-center gap-3 md:gap-4">
           <a
@@ -63,82 +34,20 @@ const Navbar: FC = () => {
           </Link>
         </div>
 
-        {/* Navigation & Actions */}
-        <div className="flex items-center gap-2">
+        <Link
+          to="/seven-number"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          activeProps={{ className: "text-primary" }}
+        >
+          เลขเจ็ดตัว
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center">
-            <NavigationMenu>
-              <NavigationMenuList className="gap-1">
-                {navLinks.map((link, index) => (
-                  <NavigationMenuItem tabIndex={index} key={index}>
-                                          <>
-                        <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
-                        <NavigationMenuContent>
-                          <ul className="grid w-[150px] gap-1">
-                            {link.subpage.map((subpage) => (
-                              <li key={subpage.to}>
-                                <NavigationMenuLink asChild>
-                                  <Link to={subpage.to} className="block w-full">
-                                    {subpage.label}
-                                  </Link>
-                                </NavigationMenuLink>
-                              </li>
-                            ))}
-                          </ul>
-                        </NavigationMenuContent>
-                      </>
-                  </NavigationMenuItem>
-                ))}
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
-
-          {/* Action Buttons */}
+        <div className="justify-self-end">
           <UserButton />
-
-          {/* Mobile Menu (Sheet) */}
-          <div className="flex md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-9 w-9">
-                  <RiMenuLine className="size-5" />
-                  <span className="sr-only">Toggle Menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-                <SheetHeader className="mb-6">
-                  <SheetTitle className="text-left font-bold tracking-tight text-xl">เมนู</SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-6 px-6 pb-6 overflow-y-auto">
-                  {navLinks.map((link, index) => (
-                    <div key={index} className="flex flex-col gap-2">
-                                              <>
-                          <h4 className="font-semibold text-base">{link.label}</h4>
-                          <div className="flex flex-col gap-2 pl-4 border-l-2 border-muted">
-                            {link.subpage.map((subpage) => (
-                              <SheetClose asChild key={subpage.to}>
-                                <Link
-                                  to={subpage.to}
-                                  className="text-muted-foreground hover:text-foreground py-1 text-sm transition-colors"
-                                >
-                                  {subpage.label}
-                                </Link>
-                              </SheetClose>
-                            ))}
-                          </div>
-                        </>
-                    </div>
-                  ))}
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-
         </div>
       </div>
     </nav>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar

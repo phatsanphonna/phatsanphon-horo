@@ -121,7 +121,7 @@ function RouteComponent() {
   })
 
   return (
-    <div className="flex flex-col items-center gap-8 py-10 px-4 max-w-6xl mx-auto w-full">
+    <div className="flex flex-col items-center gap-8 py-10 w-full">
       <div className='w-full'>
         <h1 className='text-left font-bold text-4xl text-primary w-full'>ดูดวงเลขเจ็ดตัวเก้าฐาน</h1>
         {/* <p className="text-left text-muted-foreground">ผู้จัดทำได้</p> */}
